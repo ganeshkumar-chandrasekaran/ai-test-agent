@@ -35,6 +35,7 @@ AI Test Agent is a desktop application that reads manual test cases from Excel/C
 - [Testing](#testing)
 - [Safety model](#safety-model)
 - [Limitations and roadmap](#limitations-and-roadmap)
+- [Author](#author)
 
 ---
 
@@ -321,3 +322,7 @@ npm run typecheck
 - **Evaluation:** so far run on two synthetic apps. Next: a real application, an independent manual baseline, and repeated online-LLM runs for variance and cost.
 - **Platforms:** developed and tested on macOS and Linux; the Windows launchers and path handling are written for Windows but have not yet been run on a Windows machine.
 - **Out of scope for the prototype:** ETM/Polarion integration, CI/CD pipelines and mobile testing.
+
+## Author
+
+**Ganeshkumar Chandrasekaran** · M.Tech (AI & ML), BITS Pilani WILP · [@ganeshkumar-chandrasekaran](https://github.com/ganeshkumar-chandrasekaran)
