@@ -60,20 +60,34 @@ This agent keeps the team's test cases and IDs, produces both frameworks from on
 ## How it works
 
 ```mermaid
-flowchart LR
-    subgraph S0["Step 0 (optional)"]
-        C["Config: URL + login<br/>+ 'what to test'"] --> E["Explore page<br/>(evidence)"] --> AW["AI writes<br/>test cases"]
+flowchart TB
+    X["📄 <b>Excel / CSV test cases</b><br/>written by a tester"]
+    subgraph S0["Step 0 · optional · AI drafts the test cases"]
+        direction LR
+        C["Config file<br/>URL + login<br/>+ 'what to test'"] --> E["Explore the page<br/>(collect evidence)"] --> AW["🤖 AI writes<br/>test cases → Excel"]
     end
-    X["Excel / CSV<br/>test cases"]
-    AW -- "Excel" --> I
-    X --> I["1 Import"] --> V["2 Validate<br/>common JSON"] --> P["3 Inspect<br/>page DOM"] --> PL["4 Plan<br/>(AI)"]
-    PL --> G["5 Generate<br/>(AI writes code)"] --> CH["6 Check<br/>rules + AI review"] --> R["7 Run<br/>Playwright / Cypress"]
-    R -- "passed" --> RP["9 Report<br/>RTM + metrics"]
-    R -- "element missing" --> RE["8 Repair<br/>(AI, evidence, max 2)"] -- "re-check, rerun" --> CH
-    R -- "expected result failed" --> H["Human review<br/>(never auto-fixed)"] --> RP
+    X --> I
+    AW --> I
+    I["<b>1 · Import</b><br/>read rows, map columns"] --> V["<b>2 · Validate</b><br/>→ common JSON per test case"]
+    V --> P["<b>3 · Inspect</b><br/>headless browser lists real elements"]
+    P --> PL["🤖 <b>4 · Plan</b><br/>steps → selectors + checks<br/>(verified by code)"]
+    PL --> G["🤖 <b>5 · Generate</b><br/>AI writes Playwright / Cypress code"]
+    G --> CH["<b>6 · Check</b><br/>safety, assertions, traceability<br/>+ AI review"]
+    CH --> R["<b>7 · Run</b><br/>Playwright / Cypress"]
+    R -- "✅ passed" --> RP["<b>9 · Report</b><br/>RTM + metrics"]
+    R -- "element missing" --> RE["🤖 <b>8 · Repair</b><br/>evidence-based, max 2 tries"]
+    RE -- "re-check, rerun" --> CH
+    R -- "expected result failed" --> H["👤 <b>Human review</b><br/>never auto-fixed"]
+    H --> RP
     classDef ai fill:#e8f0fe,stroke:#2f5d93,stroke-width:2px;
+    classDef human fill:#fff4e5,stroke:#b26a00,stroke-width:2px;
+    classDef done fill:#e9f7ef,stroke:#2e7d32,stroke-width:2px;
     class AW,PL,G,RE ai;
+    class H human;
+    class RP done;
 ```
+
+Blue boxes (🤖) are where the AI model is used, orange (👤) is a person, and green is the final output.
 
 The application, not the AI, controls every step. **The AI suggests; the code decides.**
 
