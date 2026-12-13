@@ -76,8 +76,9 @@ flowchart TB
     CH --> R["<b>7 · Run</b><br/>Playwright / Cypress"]
     R -- "✅ passed" --> RP["<b>9 · Report</b><br/>RTM + metrics"]
     R -- "element missing" --> RE["🤖 <b>8 · Repair</b><br/>evidence-based, max 2 tries"]
-    RE -- "re-check, rerun" --> CH
+    RE -- "fixed selector → update script" --> G
     R -- "expected result failed" --> H["👤 <b>Human review</b><br/>never auto-fixed"]
+    RE -- "still failing after 2 tries<br/>or low confidence" --> H
     H --> RP
     classDef ai fill:#e8f0fe,stroke:#2f5d93,stroke-width:2px;
     classDef human fill:#fff4e5,stroke:#b26a00,stroke-width:2px;
@@ -98,7 +99,7 @@ The application, not the AI, controls every step. **The AI suggests; the code de
 5. **Generate (AI):** the model writes each Playwright and Cypress file from the verified plan.
 6. **Check:** syntax, allowed APIs, no shell/files/foreign hosts/leaked secrets, every expected result asserted (comments don't count), plan selectors used, TC ID in the title, plus optional AI review. Rejected files go back to the model once.
 7. **Run:** the native runners record status, time, screenshots and traces.
-8. **Repair (AI):** classifies the failure. If an element is missing, it replays the earlier steps, the AI proposes a replacement, and code verifies the element exists, has the same role and confidence ≥ 0.5, and that assertions are unchanged. Assertion failures go to a person.
+8. **Repair (AI):** classifies the failure. If an element is missing, it replays the earlier steps, the AI proposes a replacement, and code verifies the element exists, has the same role and confidence ≥ 0.5, and that assertions are unchanged. The fixed selector then goes back to step 5 to update the script, which is checked (6) and rerun (7). Assertion failures go to a person.
 9. **Report:** the RTM and metrics.
 
 Without an AI model, a rule-based planner and fixed templates take over steps 4, 5 and 8.
