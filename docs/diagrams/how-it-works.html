@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  :root{--ink:#1f2933;--muted:#52606d;--line:#9aa5b1;--ai:#2f5d93;--ai-bg:#eef4fd;--code:#5b6b7b;--code-bg:#f6f7f9;
+        --person:#b26a00;--person-bg:#fff6e8;--done:#2e7d32;--done-bg:#edf8f0;}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);}
+  #page{width:920px;padding:28px 60px 34px;position:relative}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .legend{display:flex;gap:18px;font-size:13px;color:var(--muted);margin-bottom:22px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{display:inline-block;width:14px;height:14px;border-radius:3px;border:2px solid}
+  .row{display:flex;gap:28px;justify-content:center;margin-bottom:38px;position:relative;z-index:1}
+  .card{background:var(--code-bg);border:2px solid var(--code);border-radius:10px;padding:12px 14px 13px;width:620px}
+  .row.two .card{width:386px}
+  .card.ai{background:var(--ai-bg);border-color:var(--ai)}
+  .card.person{background:var(--person-bg);border-color:var(--person)}
+  .card.done{background:var(--done-bg);border-color:var(--done)}
+  .head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--code);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .ai .num{background:var(--ai)} .person .num{background:var(--person)} .done .num{background:var(--done)}
+  .title{font-weight:700;font-size:16px}
+  .tag{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:20px;background:#fff;border:1px solid currentColor;color:var(--code)}
+  .ai .tag{color:var(--ai)} .person .tag{color:var(--person)} .done .tag{color:var(--done)}
+  .what{font-size:13.5px;line-height:1.45;color:var(--ink);margin:0 0 9px}
+  .io{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .row.two .io{grid-template-columns:1fr}
+  .box{background:#fff;border:1px solid #d9dee4;border-radius:7px;padding:7px 9px;font-size:12.5px;line-height:1.45}
+  .lbl{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;margin-bottom:3px}
+  .in .lbl{color:#7b8794} .out .lbl{color:var(--done)}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:11.5px;background:#eef1f4;padding:0 3px;border-radius:3px;white-space:nowrap}
+  ul{margin:2px 0 0;padding-left:16px} li{margin:1px 0}
+  svg#arrows{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
+  .elabel{font-size:12px;fill:var(--ink);font-weight:600}
+</style></head>
+<body><div id="page">
+  <h1>How it works</h1>
+  <p class="sub">One test case, <b>TC_001 “Valid user can log in”</b> (requirement REQ_001), followed through every step.</p>
+  <div class="legend">
+    <span><i class="sw" style="border-color:var(--ai);background:var(--ai-bg)"></i>AI model used</span>
+    <span><i class="sw" style="border-color:var(--code);background:var(--code-bg)"></i>Plain code</span>
+    <span><i class="sw" style="border-color:var(--person);background:var(--person-bg)"></i>A person decides</span>
+    <span><i class="sw" style="border-color:var(--done);background:var(--done-bg)"></i>Final output</span>
+  </div>
+
+  <div class="row two">
+    <div class="card" id="srcA">
+      <div class="head"><div class="num">A</div><div class="title">Tester writes test cases</div><div class="tag">EXCEL / CSV</div></div>
+      <p class="what">A tester fills one row per test case in Excel or CSV: ID, requirement, URL, test data, numbered steps and the expected result.</p>
+      <div class="io"><div class="box out"><span class="lbl">OUTPUT</span><code>Login_TestCases.xlsx</code>, e.g. row TC_001 → REQ_001, steps 1–4, expected “Dashboard heading is visible”</div></div>
+    </div>
+    <div class="card ai" id="srcB">
+      <div class="head"><div class="num">0</div><div class="title">AI drafts the test cases</div><div class="tag">AI · OPTIONAL</div></div>
+      <p class="what">The agent opens the app, collects evidence (fields, error messages, page after login), and the AI writes test cases that are checked against that evidence.</p>
+      <div class="io">
+        <div class="box in"><span class="lbl">INPUT</span><code>demoshop.config.json</code> (URL, login as env names) + request “test the login page”</div>
+        <div class="box out"><span class="lbl">OUTPUT</span><code>DemoShop_TestCases.xlsx</code> with valid login, wrong password, empty fields</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row"><div class="card" id="s1">
+    <div class="head"><div class="num">1</div><div class="title">Import</div><div class="tag">CODE</div></div>
+    <p class="what">Reads the Excel/CSV file, recognises column names even when worded differently (“TC ID”, “Test Case Id”), and splits numbered steps into a list.</p>
+    <div class="io">
+      <div class="box in"><span class="lbl">INPUT</span><code>Login_TestCases.xlsx</code></div>
+      <div class="box out"><span class="lbl">OUTPUT</span>Rows in standard columns. TC_001 steps: Open the login page · Enter username · Enter password · Click Login</div>
+    </div>
+  </div></div>
+
+  <div class="row"><div class="card" id="s2">
+    <div class="head"><div class="num">2</div><div class="title">Validate</div><div class="tag">CODE</div></div>
+    <p class="what">Checks required fields, unique IDs and valid URLs. Passwords may only appear as names of secrets, never as values. Bad rows are reported and skipped.</p>
+    <div class="io">
+      <div class="box in"><span class="lbl">INPUT</span>Rows from step 1</div>
+      <div class="box out"><span class="lbl">OUTPUT</span><code>TC_001.json</code> (common format) with <code>password=DEMO_PASSWORD</code>, plus a list of rejected rows and why</div>
+    </div>
+  </div></div>
+
+  <div class="row"><div class="card" id="s3">
+    <div class="head"><div class="num">3</div><div class="title">Inspect the page</div><div class="tag">CODE</div></div>
+    <p class="what">Opens the page in a headless browser and lists every real element with its id, role, label and text. Later pages are reached by replaying earlier steps.</p>
+    <div class="io">
+      <div class="box in"><span class="lbl">INPUT</span><code>TC_001.json</code> → URL <code>localhost:4173/login.html</code></div>
+      <div class="box out"><span class="lbl">OUTPUT</span>Page snapshot: <code>#username</code> <code>#password</code> <code>#loginBtn</code> “Login”</div>
+    </div>
+  </div></div>
+
+  <div class="row"><div class="card ai" id="s4">
+    <div class="head"><div class="num">4</div><div class="title">Plan</div><div class="tag">AI + CODE CHECK</div></div>
+    <p class="what">The AI maps each step to an action on a real element and each expected result to a check. Code then verifies the plan: elements exist on the page, nothing invented, every expected result covered.</p>
+    <div class="io">
+      <div class="box in"><span class="lbl">INPUT</span><code>TC_001.json</code> + page snapshot</div>
+      <div class="box out"><span class="lbl">OUTPUT</span><code>TC_001.plan.json</code>: fill <code>#username</code>, fill <code>#password</code>, click <code>#loginBtn</code>, expect “Dashboard” heading</div>
+    </div>
+  </div></div>
+
+  <div class="row"><div class="card ai" id="s5">
+    <div class="head"><div class="num">5</div><div class="title">Generate the test scripts</div><div class="tag">AI</div></div>
+    <p class="what">The AI writes runnable test code from the verified plan, one file per framework. Without an AI model, fixed templates write it instead.</p>
+    <div class="io">
+      <div class="box in"><span class="lbl">INPUT</span><code>TC_001.plan.json</code> (or the fixed plan from step 8)</div>
+      <div class="box out"><span class="lbl">OUTPUT</span><code>TC_001.spec.ts</code> (Playwright) and <code>TC_001.cy.ts</code> (Cypress)</div>
+    </div>
+  </div></div>
+
+  <div class="row"><div class="card" id="s6">
+    <div class="head"><div class="num">6</div><div class="title">Check the scripts</div><div class="tag">CODE + AI REVIEW</div></div>
+    <p class="what">Before anything runs: valid syntax, allowed APIs only, no shell, file or network calls, no secret values, every expected result asserted, title starts with TC_001. An AI reviewer reads it too.</p>
+    <div class="io">
+      <div class="box in"><span class="lbl">INPUT</span>Script + plan + <code>TC_001.json</code></div>
+      <div class="box out"><span class="lbl">OUTPUT</span>✓ Approved, or ✗ rejected with reasons, e.g. “expected result is not asserted”</div>
+    </div>
+  </div></div>
+
+  <div class="row"><div class="card" id="s7">
+    <div class="head"><div class="num">7</div><div class="title">Run the tests</div><div class="tag">CODE</div></div>
+    <p class="what">Runs approved scripts with the real Playwright and Cypress runners. The real login values from <code>.env</code> are injected only now, at run time.</p>
+    <div class="io">
+      <div class="box in"><span class="lbl">INPUT</span>Approved scripts + values from <code>.env</code></div>
+      <div class="box out"><span class="lbl">OUTPUT</span>Per test: passed or failed, time, error message, screenshot, trace</div>
+    </div>
+  </div></div>
+
+  <div class="row two">
+    <div class="card ai" id="s8">
+      <div class="head"><div class="num">8</div><div class="title">Repair</div><div class="tag">AI + CODE CHECK</div></div>
+      <p class="what">Only when an element is missing. The page is replayed up to the failed step, the AI proposes a replacement, and code verifies it exists, has the same role, confidence ≥ 0.5 and unchanged expected results. Max 2 tries.</p>
+      <div class="io">
+        <div class="box in"><span class="lbl">INPUT</span>Error “<code>#loginBtn</code> not found” + page at that point</div>
+        <div class="box out"><span class="lbl">OUTPUT</span>Fix <code>#loginBtn</code> → <code>#signInBtn</code> “Sign In”, confidence 0.9</div>
+      </div>
+    </div>
+    <div class="card person" id="hr">
+      <div class="head"><div class="num">!</div><div class="title">Human review</div><div class="tag">PERSON</div></div>
+      <p class="what">A failed expected result may be a real defect, so it is never fixed automatically. Repairs that fail twice or have low confidence come here too.</p>
+      <div class="io">
+        <div class="box in"><span class="lbl">INPUT</span>Failure + screenshot: expected “Dashboard”, page showed “Invalid username or password”</div>
+        <div class="box out"><span class="lbl">OUTPUT</span>“Needs review” in the report, with the reason</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="margin-bottom:0"><div class="card done" id="s9">
+    <div class="head"><div class="num">9</div><div class="title">Report</div><div class="tag">FINAL OUTPUT</div></div>
+    <p class="what">Collects every result into a requirements traceability matrix (RTM), so each requirement shows which test covers it and what happened.</p>
+    <div class="io">
+      <div class="box in"><span class="lbl">INPUT</span>All results, repairs and review items</div>
+      <div class="box out"><span class="lbl">OUTPUT</span><code>report.html</code> + <code>report.json</code>: REQ_001 → TC_001 → passed after repair; pass rate, repairs, time</div>
+    </div>
+  </div></div>
+
+  <svg id="arrows"><defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker>
+  </defs></svg>
+</div>
+<script>
+const page=document.getElementById('page'), svg=document.getElementById('arrows');
+const P=page.getBoundingClientRect(); svg.setAttribute('width',P.width); svg.setAttribute('height',P.height);
+const r=id=>{const b=document.getElementById(id).getBoundingClientRect();return{l:b.left-P.left,r:b.right-P.left,t:b.top-P.top,b:b.bottom-P.top,cx:(b.left+b.right)/2-P.left,cy:(b.top+b.bottom)/2-P.top}};
+function path(d,label,lx,ly,anchor){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke','#52606d');p.setAttribute('stroke-width','2');p.setAttribute('marker-end','url(#ah)');svg.appendChild(p);
+ if(label){const lines=label.split('\n');lines.forEach((t,i)=>{const tx=document.createElementNS('http://www.w3.org/2000/svg','text');tx.setAttribute('x',lx);tx.setAttribute('y',ly+i*15);tx.setAttribute('class','elabel');tx.setAttribute('text-anchor',anchor||'start');tx.setAttribute('paint-order','stroke');tx.setAttribute('stroke','#fff');tx.setAttribute('stroke-width','5');tx.textContent=t;svg.appendChild(tx);});}}
+const down=(a,b,label)=>{const A=r(a),B=r(b);path(`M${A.cx},${A.b} L${A.cx},${B.t-2}`,label,A.cx+8,(A.b+B.t)/2+4);};
+// sources -> 1
+const A=r('srcA'),B=r('srcB'),S1=r('s1');
+path(`M${A.cx},${A.b} C${A.cx},${A.b+22} ${S1.cx-60},${S1.t-22} ${S1.cx-60},${S1.t-2}`);
+path(`M${B.cx},${B.b} C${B.cx},${B.b+22} ${S1.cx+60},${S1.t-22} ${S1.cx+60},${S1.t-2}`);
+down('s1','s2');down('s2','s3');down('s3','s4');down('s4','s5');down('s5','s6');
+down('s6','s7','✓ approved');
+// 6 rejected -> 5 (right side)
+const S5=r('s5'),S6=r('s6'),S7=r('s7'),S8=r('s8'),HR=r('hr'),S9=r('s9');
+const xr=Math.max(S6.r,HR.r)+22; path(`M${S6.r},${S6.cy} L${xr},${S6.cy} L${xr},${S5.cy} L${S5.r+2},${S5.cy}`,'✗ rejected:\nAI rewrites\nonce',xr-8,(S5.cy+S6.cy)/2-12,'end');
+// 7 -> 8, 7 -> HR
+path(`M${S7.cx-90},${S7.b} L${S8.cx},${S8.t-2}`,'✗ element missing',S8.cx-8,S7.b+24,'end');
+path(`M${S7.cx+90},${S7.b} L${HR.cx},${HR.t-2}`,'✗ expected result failed',HR.cx+8,S7.b+24);
+// 7 passed -> 9 (right lane, below the rejected loop)
+path(`M${S7.r},${S7.cy} L${xr},${S7.cy} L${xr},${S9.cy} L${S9.r+2},${S9.cy}`,'✓ passed',xr-8,(HR.b+S9.cy)/2+4,'end');
+// 8 -> 5 (left lane)
+const xl=S8.l-22;
+path(`M${S8.l},${S8.cy} L${xl},${S8.cy} L${xl},${S5.cy} L${S5.l-2},${S5.cy}`,'fixed selector →\nupdate script\n(then 6, 7 again)',xl+8,(S5.cy+S7.t)/2+40);
+// 8 -> HR
+path(`M${S8.r},${S8.b-34} L${HR.l-2},${S8.b-34}`);
+// HR -> 9
+path(`M${HR.cx},${HR.b} L${HR.cx},${S9.t-2}`);
+// 8 label for failing-after-2 shown in HR text; small marker label
+</script>
+</body></html>
