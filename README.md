@@ -59,31 +59,33 @@ This agent keeps the team's test cases and IDs, produces both frameworks from on
 
 ## How it works
 
+The example follows one test case, **TC_001 'Valid user can log in'**, through every step. 📥 is what a step receives and 📤 is what it produces.
+
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 420, "nodeSpacing": 40, "rankSpacing": 50}} }%%
 flowchart TB
-    X["📄 <b>Excel / CSV test cases</b><br/>written by a tester"]
-    subgraph S0["Step 0 · optional · AI drafts the test cases"]
-        direction LR
-        C["Config file<br/>URL + login<br/>+ 'what to test'"] --> E["Explore the page<br/>(collect evidence)"] --> AW["🤖 AI writes<br/>test cases → Excel"]
-    end
+    X["📄 <b>Excel / CSV written by a tester</b><br/>📤 <b>Out:</b> Login_TestCases.xlsx<br/>row TC_001 · 'Valid user can log in'"]
+    S0["🤖 <b>Step 0 · AI drafts the test cases (optional)</b><br/>📥 <b>In:</b> config (URL, login as env names) + 'test the login page'<br/>📤 <b>Out:</b> generated TestCases.xlsx with TC_001, TC_002, …"]
     X --> I
-    AW --> I
-    I["<b>1 · Import</b><br/>read rows, map columns"] --> V["<b>2 · Validate</b><br/>→ common JSON per test case"]
-    V --> P["<b>3 · Inspect</b><br/>headless browser lists real elements"]
-    P --> PL["🤖 <b>4 · Plan</b><br/>steps → selectors + checks<br/>(verified by code)"]
-    PL --> G["🤖 <b>5 · Generate</b><br/>AI writes Playwright / Cypress code"]
-    G --> CH["<b>6 · Check</b><br/>safety, assertions, traceability<br/>+ AI review"]
-    CH --> R["<b>7 · Run</b><br/>Playwright / Cypress"]
-    R -- "✅ passed" --> RP["<b>9 · Report</b><br/>RTM + metrics"]
-    R -- "element missing" --> RE["🤖 <b>8 · Repair</b><br/>evidence-based, max 2 tries"]
+    S0 --> I
+    I["<b>1 · Import</b><br/>📥 <b>In:</b> TestCases.xlsx<br/>📤 <b>Out:</b> rows with standard columns<br/>TC_001 · Steps: Open page, Enter username, Enter password, Click Login<br/>Expected: 'Dashboard heading is visible'"]
+    I --> V["<b>2 · Validate</b><br/>📥 <b>In:</b> rows<br/>📤 <b>Out:</b> TC_001.json (common format)<br/>password stored only as the name DEMO_PASSWORD, never the value"]
+    V --> P["<b>3 · Inspect</b><br/>📥 <b>In:</b> TC_001.json + http://localhost:4173/login.html<br/>📤 <b>Out:</b> page snapshot of real elements<br/>#username · #password · #loginBtn 'Login'"]
+    P --> PL["🤖 <b>4 · Plan</b><br/>📥 <b>In:</b> TC_001.json + page snapshot<br/>📤 <b>Out:</b> plan: fill #username, fill #password, click #loginBtn,<br/>expect heading 'Dashboard' (checked by code against the page)"]
+    PL --> G["🤖 <b>5 · Generate</b><br/>📥 <b>In:</b> plan (or a fixed plan from step 8)<br/>📤 <b>Out:</b> TC_001.spec.ts (Playwright) · TC_001.cy.ts (Cypress)"]
+    G --> CH["<b>6 · Check</b><br/>📥 <b>In:</b> script + plan + TC_001.json<br/>📤 <b>Out:</b> ✅ approved, or ❌ rejected with reasons<br/>(e.g. 'expected result not asserted')"]
+    CH -- "❌ rejected → AI rewrites once" --> G
+    CH -- "✅ approved" --> R["<b>7 · Run</b><br/>📥 <b>In:</b> approved script + real login values from .env<br/>📤 <b>Out:</b> passed / failed + error, screenshot, trace"]
+    R -- "✅ passed" --> RP
+    R -- "❌ element missing<br/>'#loginBtn not found'" --> RE["🤖 <b>8 · Repair</b><br/>📥 <b>In:</b> error + replay of the page up to the failed step<br/>📤 <b>Out:</b> #loginBtn → #signInBtn 'Sign In' (confidence 0.9)<br/>expected results never changed · max 2 tries"]
     RE -- "fixed selector → update script" --> G
-    R -- "expected result failed" --> H["👤 <b>Human review</b><br/>never auto-fixed"]
+    R -- "❌ expected result failed<br/>'Dashboard' not shown" --> H["👤 <b>Human review</b><br/>📥 <b>In:</b> failure + screenshot<br/>📤 <b>Out:</b> flagged for a tester: possible real defect<br/>(never auto-fixed)"]
     RE -- "still failing after 2 tries<br/>or low confidence" --> H
-    H --> RP
+    H --> RP["<b>9 · Report</b><br/>📥 <b>In:</b> every result, repair and review<br/>📤 <b>Out:</b> RTM report (REQ_001 → TC_001 → passed / repaired / review)<br/>+ metrics: pass rate, repairs, time"]
     classDef ai fill:#e8f0fe,stroke:#2f5d93,stroke-width:2px;
     classDef human fill:#fff4e5,stroke:#b26a00,stroke-width:2px;
     classDef done fill:#e9f7ef,stroke:#2e7d32,stroke-width:2px;
-    class AW,PL,G,RE ai;
+    class S0,PL,G,RE ai;
     class H human;
     class RP done;
 ```
