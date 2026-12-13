@@ -1,0 +1,16 @@
+Requirement ID,Test Case ID,Title,URL,Priority,Preconditions,Test Data,Steps,Expected Result,Tags,Owner
+REQ_010,TC_101,Valid row among invalid ones,http://localhost:4173/login.html,High,,username=DEMO_USERNAME; password=DEMO_PASSWORD,"1. Open the login page
+2. Enter username
+3. Enter password
+4. Click Login",Dashboard heading is visible,login,Asha
+REQ_010,TC_101,Duplicate ID,http://localhost:4173/login.html,High,,,1. Open the login page,Login heading is visible,,Asha
+REQ_011,TC_102,Missing expected result,http://localhost:4173/login.html,Medium,,,"1. Open the login page
+2. Click Login",,,Ravi
+REQ_011,TC_103,Literal password,http://localhost:4173/login.html,Medium,,username=DEMO_USERNAME; password=Demo@123,"1. Open the login page
+2. Enter username
+3. Enter password
+4. Click Login",Dashboard heading is visible,,Ravi
+REQ_012,TC_104,Invalid URL,demo.example/login,Low,,,1. Open the login page,Login heading is visible,,Meena
+Login-Req-7,LOGIN-7,Warnings only,http://localhost:4173/login.html,Urgent,,,"1. Open the login page
+2. Verify the Login heading",Login heading is visible,,Meena
+REQ_013,,No ID,http://localhost:4173/login.html,Low,,,1. Open the login page,Login heading is visible,,

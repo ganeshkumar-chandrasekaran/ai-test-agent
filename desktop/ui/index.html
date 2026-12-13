@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Test Agent</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink:#17202f; --muted:#5d6778; --line:#e3e6ec; --bg:#f4f5f8; --panel:#fff; --brand:#1f3a5f; --brand2:#2f5d93;
+          --ok:#16794a; --okbg:#ddf4e6; --bad:#a8281e; --badbg:#fde3e1; --warn:#8a5a00; --warnbg:#fff0d4; --skip:#4a5263; --skipbg:#eceef2; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--brand); color:#fff; padding:12px 20px; display:flex; align-items:center; gap:14px; }
+  header h1 { font-size:17px; margin:0; font-weight:650; }
+  header .sub { opacity:.75; font-size:12.5px; }
+  .layout { display:grid; grid-template-columns: 300px 1fr; min-height: calc(100vh - 48px); }
+  aside { background:var(--panel); border-right:1px solid var(--line); padding:16px; display:flex; flex-direction:column; gap:18px; }
+  aside h2, main h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; }
+  label { display:block; font-size:13px; margin:6px 0 3px; color:var(--muted); }
+  textarea { width:100%; padding:7px 8px; border:1px solid #cfd4dd; border-radius:6px; font:inherit; resize:vertical; }
+  .author-box { border:1px dashed #c9d3e3; border-radius:8px; padding:10px; background:#f8fafd; }
+  select, input[type=number] { width:100%; padding:7px 8px; border:1px solid #cfd4dd; border-radius:6px; font:inherit; background:#fff; }
+  .check { display:flex; align-items:center; gap:8px; margin:5px 0; color:var(--ink); font-size:13.5px; }
+  button { font:inherit; border:0; border-radius:6px; padding:8px 14px; cursor:pointer; background:var(--brand); color:#fff; }
+  button.secondary { background:#e7ebf2; color:var(--ink); }
+  button:disabled { opacity:.5; cursor:default; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; }
+  .hint { font-size:12px; color:var(--muted); margin-top:4px; }
+  main { padding:18px 22px; display:flex; flex-direction:column; gap:18px; min-width:0; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .stepper { display:grid; grid-template-columns: repeat(9, 1fr); gap:6px; }
+  .step { border:1px solid var(--line); border-radius:8px; padding:7px 6px; text-align:center; font-size:11.5px; background:#fafbfc; color:var(--muted); }
+  .step b { display:block; font-size:12.5px; color:var(--ink); }
+  .step.active { border-color:var(--brand2); background:#eaf1fb; }
+  .step.done { border-color:#9fd8b8; background:var(--okbg); }
+  .step.warn { border-color:#f1c77a; background:var(--warnbg); }
+  .step.error { border-color:#efaaa4; background:var(--badbg); }
+  .step .ai { display:inline-block; margin-top:3px; font-size:10px; padding:0 5px; border-radius:6px; background:#e6e0fb; color:#4b3a99; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; background:#f8f9fb; }
+  .badge { display:inline-block; padding:1px 8px; border-radius:10px; font-size:11.5px; font-weight:600; }
+  .ok { background:var(--okbg); color:var(--ok); } .bad { background:var(--badbg); color:var(--bad); }
+  .warn { background:var(--warnbg); color:var(--warn); } .skip { background:var(--skipbg); color:var(--skip); }
+  #log { font:12px/1.5 ui-monospace,Menlo,Consolas,monospace; background:#0f1724; color:#d7deea; border-radius:8px; padding:10px 12px; height:220px; overflow:auto; white-space:pre-wrap; }
+  #log .error { color:#ff9a90; background:none; } #log .warn { color:#ffd27a; background:none; } #log .done { color:#8fe0b0; background:none; }
+  .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap:10px; margin-bottom:12px; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .card .v { font-size:22px; font-weight:700; } .card .k { font-size:12px; color:var(--muted); }
+  a { color:var(--brand2); }
+  code { font-size:12px; }
+  pre.code { background:#f6f8fa; border:1px solid var(--line); border-radius:8px; padding:10px; font-size:12px; overflow:auto; max-height:420px; }
+  .muted { color:var(--muted); }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AI Test Agent</h1>
+  <span class="sub">Manual test cases → AI test plan → Playwright / Cypress → run, repair, report</span>
+</header>
+<div class="layout">
+  <aside>
+    <div class="author-box">
+      <h2>0 · Create test cases with AI <span class="muted" style="text-transform:none;letter-spacing:0">(optional)</span></h2>
+      <label for="appConfig">App config (URL, login)</label>
+      <select id="appConfig"></select>
+      <label for="configUpload">…or upload a config (.json)</label>
+      <input id="configUpload" type="file" accept=".json">
+      <label for="authorRequest">What do you want to test?</label>
+      <textarea id="authorRequest" rows="4" placeholder="e.g. Test the login page: valid login, a wrong password and empty fields"></textarea>
+      <div class="row" style="margin-top:8px"><button id="btnAuthor" class="secondary">Generate test cases</button></div>
+      <div id="authorHint" class="hint">Uses the AI model chosen in step 2. The result is a normal Excel file you can review before running.</div>
+      <div id="generatedFile" class="hint hidden"></div>
+    </div>
+    <div>
+      <h2>1 · Test cases</h2>
+      <label for="sample">Test-case file</label>
+      <select id="sample"></select>
+      <label for="upload">…or upload Excel / CSV</label>
+      <input id="upload" type="file" accept=".xlsx,.csv">
+      <div class="row" style="margin-top:10px"><button id="btnImport" class="secondary">Import &amp; validate</button></div>
+    </div>
+    <div>
+      <h2>2 · Generation</h2>
+      <label>Frameworks</label>
+      <div class="check"><input type="checkbox" id="fwPlaywright" checked><span>Playwright</span></div>
+      <div class="check"><input type="checkbox" id="fwCypress" checked><span>Cypress <span id="cyNote" class="muted"></span></span></div>
+      <label for="provider">AI model</label>
+      <select id="provider">
+        <option value="rule-based">Rule-based (no AI, offline baseline)</option>
+        <option value="anthropic">Claude (online)</option>
+        <option value="openai">OpenAI-compatible (online)</option>
+        <option value="ollama">Local model via Ollama</option>
+      </select>
+      <div id="providerHint" class="hint"></div>
+      <label for="generation">Script generation (step 5)</label>
+      <select id="generation">
+        <option value="ai">AI model writes the scripts</option>
+        <option value="template">Templates (fixed, no AI)</option>
+      </select>
+      <div id="generationHint" class="hint"></div>
+      <label for="maxRepairs">Max repair attempts</label>
+      <input id="maxRepairs" type="number" min="0" max="5" value="2">
+      <div class="check"><input type="checkbox" id="aiReview" checked><span>AI review of each script</span></div>
+    </div>
+    <div>
+      <h2>3 · DemoShop test site</h2>
+      <div id="demoStatus" class="hint">Not running</div>
+      <div class="row" style="margin-top:8px">
+        <button id="btnDemoStart" class="secondary">Start (v1)</button>
+        <button id="btnDemoV2" class="secondary" disabled>Switch to v2</button>
+      </div>
+      <div class="check" style="margin-top:8px"><input type="checkbox" id="simulate" checked><span>Deploy v2 just before running (self-healing demo)</span></div>
+    </div>
+    <button id="btnRun" style="padding:11px">Run agent</button>
+    <div class="hint">Secrets are read from <code>.env</code> on this computer and are never sent to the AI model. <span id="envNote"></span></div>
+  </aside>
+
+  <main>
+    <section>
+      <h2>Workflow</h2>
+      <div class="stepper" id="stepper"></div>
+    </section>
+
+    <section id="secCases" class="hidden">
+      <h2>Imported test cases</h2>
+      <div id="casesSummary" class="muted" style="margin-bottom:8px"></div>
+      <table id="casesTable"></table>
+      <div id="issuesWrap" style="margin-top:12px"></div>
+      <pre id="caseJson" class="code hidden"></pre>
+    </section>
+
+    <section>
+      <h2>Live log</h2>
+      <div id="log">Ready. Import a file or press “Run agent”.</div>
+    </section>
+
+    <section id="secResults" class="hidden">
+      <h2>Results</h2>
+      <div class="cards" id="cards"></div>
+      <table id="rtm"></table>
+      <p><a id="reportLink" href="#" target="_blank">Open full HTML report</a> <span class="muted" id="runDir"></span></p>
+      <pre id="scriptView" class="code hidden"></pre>
+    </section>
+  </main>
+</div>
+
+<script>
+const STAGES = [
+  ['import', 'Import', 'Excel/CSV'], ['import', 'Validate', 'common JSON'], ['inspect', 'Inspect', 'page DOM'],
+  ['plan', 'Plan', 'AI'], ['generate', 'Generate', 'AI writes code'], ['check', 'Check', 'syntax/safety/intent'],
+  ['run', 'Run', 'native runners'], ['repair', 'Repair', 'AI, limited'], ['report', 'Report', 'RTM'],
+];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const badge = (s) => `<span class="badge ${s === 'passed' ? 'ok' : s === 'skipped' || !s ? 'skip' : 'bad'}">${esc(s ?? 'not run')}</span>`;
+let uploaded = null;
+let lastImport = null;
+
+function renderStepper(state = {}) {
+  $('stepper').innerHTML = STAGES.map(([key, name, sub], i) =>
+    `<div class="step ${state[i] ?? ''}" data-i="${i}"><b>${i + 1} ${name}</b>${sub === 'AI' || sub.startsWith('AI') ? `<span class="ai">${sub}</span>` : sub}</div>`).join('');
+}
+renderStepper();
+const stepIndexes = (stage) => STAGES.map((s, i) => (s[0] === stage ? i : -1)).filter((i) => i >= 0);
+
+async function api(path, opts) {
+  const res = await fetch(path, opts && { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(opts) });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+function log(line, level = 'info') {
+  const el = $('log');
+  if (el.dataset.fresh !== '1') { el.innerHTML = ''; el.dataset.fresh = '1'; }
+  el.insertAdjacentHTML('beforeend', `<div class="${level}">${esc(line)}</div>`);
+  el.scrollTop = el.scrollHeight;
+}
+
+async function init() {
+  const samples = await api('/api/samples');
+  $('sample').innerHTML = samples.map((s) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+  const configs = await api('/api/configs');
+  $('appConfig').innerHTML = configs.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+  const info = await api('/api/info');
+  $('provider').value = info.defaultProvider;
+  $('cyNote').textContent = info.cypressInstalled ? '' : '(generate only – not installed)';
+  $('envNote').textContent = info.envFile ? `Using ${info.envFile}.` : 'No .env found.';
+  const hint = () => {
+    const p = $('provider').value;
+    $('providerHint').textContent = p === 'rule-based' ? 'Deterministic matching, no model call.' : info.providersConfigured[p] ? 'Configured in .env.' : 'API key missing in .env.';
+  };
+  $('generation').value = info.defaultGeneration === 'template' ? 'template' : 'ai';
+  const genHint = () => {
+    const ai = $('generation').value === 'ai';
+    $('generationHint').textContent = ai && $('provider').value === 'rule-based'
+      ? 'Rule-based has no AI model: templates will be used.'
+      : ai ? 'Each script is written by the model, then checked; one retry with the checker\'s findings.' : 'Same plan always gives the same script.';
+  };
+  $('provider').onchange = () => { hint(); genHint(); }; $('generation').onchange = genHint; hint(); genHint();
+  refreshDemo(await api('/api/demo/status'));
+}
+
+function currentFile() { return uploaded?.id ?? $('sample').value; }
+
+$('upload').onchange = async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const buf = new Uint8Array(await f.arrayBuffer());
+  let bin = ''; for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+  uploaded = await api('/api/upload', { name: f.name, base64: btoa(bin) });
+  log(`Uploaded ${f.name}`);
+};
+$('sample').onchange = () => { uploaded = null; $('upload').value = ''; if (!$('sample').value.startsWith('generated:')) $('generatedFile').classList.add('hidden'); };
+
+$('btnImport').onclick = async () => {
+  try {
+    const r = await api('/api/import', { file: currentFile() });
+    lastImport = r;
+    const s = {}; s[0] = 'done'; s[1] = r.issues.some((i) => i.severity === 'error') ? 'warn' : 'done';
+    renderStepper(s);
+    showImport(r);
+    log(`Imported ${r.totalRows} rows: ${r.validCases.length} valid, ${r.issues.filter((i) => i.severity === 'error').length} errors, ${r.issues.filter((i) => i.severity === 'warning').length} warnings`, 'done');
+  } catch (e) { log(e.message, 'error'); }
+};
+
+let uploadedConfig = null;
+$('configUpload').onchange = async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const text = await f.text();
+  uploadedConfig = await api('/api/upload-config', { name: f.name, base64: btoa(unescape(encodeURIComponent(text))) });
+  log(`Config uploaded: ${f.name}`);
+};
+$('appConfig').onchange = () => { uploadedConfig = null; $('configUpload').value = ''; };
+
+$('btnAuthor').onclick = async () => {
+  const request = $('authorRequest').value.trim();
+  if (!request) return log('Describe what you want to test first', 'error');
+  $('btnAuthor').disabled = true; $('log').dataset.fresh = '0';
+  try {
+    const { authorId } = await api('/api/author', { config: uploadedConfig?.id ?? $('appConfig').value, request, provider: $('provider').value });
+    const es = new EventSource(`/api/author-events/${authorId}`);
+    es.onmessage = async (m) => {
+      const e = JSON.parse(m.data);
+      if (e.level !== 'end') return log(`[author] ${e.message}`, e.level);
+      es.close();
+      $('btnAuthor').disabled = false;
+      const { result, error } = await api(`/api/author/${authorId}`);
+      if (error || !result) return;
+      // list the generated file in "Sample file" and select it, so it is clear what Run agent uses
+      const opt = document.createElement('option');
+      opt.value = result.fileId; opt.textContent = `★ Generated: ${result.fileName}`;
+      $('sample').prepend(opt); $('sample').value = result.fileId;
+      uploaded = null; $('upload').value = '';
+      lastImport = result.importResult;
+      showImport(result.importResult, result.notes);
+      const g = $('generatedFile'); g.classList.remove('hidden');
+      g.innerHTML = `Generated <b>${esc(result.fileName)}</b> (${result.mode === 'ai' ? `AI, ${result.attempts} attempt(s)` : 'offline, no AI model'}) – saved in <code>output/generated</code>. <a href="${esc(result.downloadUrl)}" download>Download</a>. ` +
+        (result.problems.length ? `<span style="color:#a8281e">${result.problems.length} problem(s) marked in Review Notes – fix them in Excel first.</span>` : '<b>Run agent</b> will now use this file.');
+      if (result.mode !== 'ai') log('Tip: choose an online AI model in step 2 (with an API key in .env) so your request text is used.', 'warn');
+    };
+  } catch (e) { log(e.message, 'error'); $('btnAuthor').disabled = false; }
+};
+
+function showImport(r, notes) {
+  $('secCases').classList.remove('hidden');
+  $('casesSummary').textContent = `${r.validCases.length} of ${r.totalRows} rows converted to the common JSON format. Click a row to see its JSON.`;
+  $('casesTable').innerHTML = `<tr><th>Run</th><th>Requirement</th><th>Test case</th><th>Title</th><th>Steps</th><th>Expected result</th><th>Test data refs</th>${notes ? '<th>Review notes</th>' : ''}</tr>` +
+    r.validCases.map((c, i) => `<tr data-i="${i}" style="cursor:pointer"><td><input type="checkbox" class="pick" value="${esc(c.test_case_id)}" checked onclick="event.stopPropagation()"></td><td>${esc(c.requirement_id)}</td><td><b>${esc(c.test_case_id)}</b></td><td>${esc(c.title)}</td><td>${c.steps.length}</td><td>${esc(c.expected_results.join('; '))}</td><td>${esc(Object.values(c.test_data).join(', ') || '–')}</td>${notes ? `<td class="muted">${esc(notes[c.test_case_id] || '–')}</td>` : ''}</tr>`).join('');
+  $('casesTable').querySelectorAll('tr[data-i]').forEach((tr) => tr.onclick = () => {
+    const pre = $('caseJson'); pre.classList.remove('hidden'); pre.textContent = JSON.stringify(r.validCases[tr.dataset.i], null, 2);
+  });
+  $('issuesWrap').innerHTML = r.issues.length
+    ? `<table><tr><th>Row</th><th>Test case</th><th>Severity</th><th>Field</th><th>Message</th></tr>${r.issues.map((i) => `<tr><td>${i.row}</td><td>${esc(i.test_case_id)}</td><td><span class="badge ${i.severity === 'error' ? 'bad' : 'warn'}">${i.severity}</span></td><td>${esc(i.field)}</td><td>${esc(i.message)}</td></tr>`).join('')}</table>`
+    : '<span class="badge ok">No validation issues</span>';
+}
+
+function refreshDemo(s) {
+  $('demoStatus').innerHTML = s.running ? `Running at <code>${esc(s.url)}</code> – UI <b>${esc(s.version)}</b>` : 'Not running';
+  $('btnDemoStart').disabled = s.running;
+  $('btnDemoV2').disabled = !s.running;
+  $('btnDemoV2').textContent = s.version === 'v2' ? 'Switch to v1' : 'Switch to v2';
+}
+$('btnDemoStart').onclick = async () => { try { refreshDemo(await api('/api/demo/start?version=v1')); log('DemoShop v1 started'); } catch (e) { log(e.message, 'error'); } };
+$('btnDemoV2').onclick = async () => {
+  const s = await api('/api/demo/status');
+  refreshDemo(await api(`/api/demo/version?set=${s.version === 'v2' ? 'v1' : 'v2'}`));
+};
+
+$('btnRun').onclick = async () => {
+  const frameworks = [$('fwPlaywright').checked && 'playwright', $('fwCypress').checked && 'cypress'].filter(Boolean);
+  if (!frameworks.length) return log('Select at least one framework', 'error');
+  const demo = await api('/api/demo/status');
+  if (!demo.running) { refreshDemo(await api('/api/demo/start?version=v1')); log('DemoShop v1 started automatically'); }
+  else if (demo.version === 'v2' && $('simulate').checked) { refreshDemo(await api('/api/demo/version?set=v1')); log('DemoShop reset to v1 for planning'); }
+  const only = lastImport ? [...document.querySelectorAll('.pick:checked')].map((c) => c.value) : [];
+  $('btnRun').disabled = true; $('secResults').classList.add('hidden'); $('log').dataset.fresh = '0';
+  const stepState = {}; renderStepper(stepState);
+  try {
+    const { runId } = await api('/api/run', { file: currentFile(), frameworks, provider: $('provider').value, generation: $('generation').value, maxRepairs: Number($('maxRepairs').value), aiReview: $('aiReview').checked, simulateUiChange: $('simulate').checked, only });
+    const es = new EventSource(`/api/events/${runId}`);
+    es.onmessage = async (m) => {
+      const e = JSON.parse(m.data);
+      if (e.stage === 'end') { es.close(); await showResults(runId); $('btnRun').disabled = false; refreshDemo(await api('/api/demo/status')); return; }
+      const who = [e.framework, e.test_case_id].filter(Boolean).join(' ');
+      log(`[${e.stage}]${who ? ' ' + who : ''} ${e.message}`, e.level);
+      const idx = e.stage === 'import' ? [0, 1] : stepIndexes(e.stage);
+      const rank = { '': 0, active: 1, done: 2, warn: 3, error: 4 };
+      for (const i of idx) {
+        const next = e.level === 'info' ? 'active' : e.level;
+        if ((rank[next] ?? 0) >= (rank[stepState[i] ?? ''] ?? 0)) stepState[i] = next;
+        if (e.stage === 'run' || e.stage === 'check' || e.stage === 'plan') {
+          // earlier stages are complete once a later one starts
+          for (let j = 0; j < i; j++) if (!stepState[j] || stepState[j] === 'active') stepState[j] = 'done';
+        }
+      }
+      renderStepper(stepState);
+    };
+  } catch (e) { log(e.message, 'error'); $('btnRun').disabled = false; }
+};
+
+async function showResults(runId) {
+  const r = await api(`/api/runs/${runId}`);
+  if (!r.summary) return;
+  $('secResults').classList.remove('hidden');
+  const s = r.summary;
+  $('cards').innerHTML = [
+    ['Valid test cases', `${s.valid_test_cases}/${s.rows_read}`],
+    ['Requirement coverage', `${s.requirement_coverage}%`],
+    ['Traceability', `${s.traceability_complete}%`],
+    ['AI calls', `${s.ai.calls}`],
+    ...s.frameworks.map((f) => [`${f.framework} pass rate`, f.executed ? `${f.pass_rate_initial}% → ${f.pass_rate_final}%` : 'not run']),
+    ...s.frameworks.map((f) => [`${f.framework} repaired / review`, `${f.repaired}/${f.eligible_for_repair} · ${f.needs_review}`]),
+  ].map(([k, v]) => `<div class="card"><div class="v">${esc(v)}</div><div class="k">${esc(k)}</div></div>`).join('');
+  $('rtm').innerHTML = `<tr><th>Requirement</th><th>Test case</th><th>Framework</th><th>Script</th><th>Initial</th><th>Repair</th><th>Final</th><th>Review</th></tr>` +
+    r.outcomes.map((o) => `<tr><td>${esc(o.requirement_id)}</td><td><b>${esc(o.test_case_id)}</b><br><span class="muted">${esc(o.title)}</span></td><td>${esc(o.framework)}</td>
+      <td><a href="#" data-url="${esc(o.script_url)}" class="view">view</a> <span class="muted">${o.generated_by === 'ai' ? 'AI' : 'template'}</span> ${o.check.approved ? '<span class="badge ok">checked</span>' : '<span class="badge bad">rejected</span>'}</td>
+      <td>${badge(o.initial?.status)}</td>
+      <td>${o.repairs.map((x) => `<code>${esc(x.old_selector)}</code> → <code>${esc(x.new_selector ?? '–')}</code> ${badge(x.result_status)}`).join('<br>') || '–'}</td>
+      <td>${badge(o.final?.status)}</td>
+      <td>${o.needs_human_review ? `<span class="badge warn">review</span> <span class="muted">${esc(o.review_reason)}</span>` : '–'}</td></tr>`).join('');
+  $('rtm').querySelectorAll('a.view').forEach((a) => a.onclick = async (ev) => {
+    ev.preventDefault();
+    const pre = $('scriptView'); pre.classList.remove('hidden'); pre.textContent = await (await fetch(a.dataset.url)).text();
+  });
+  $('reportLink').href = r.reportUrl;
+  $('runDir').textContent = `output/${r.runDir}`;
+}
+
+init().catch((e) => log(e.message, 'error'));
+</script>
+</body>
+</html>

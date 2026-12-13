@@ -1,0 +1,15 @@
+approach,test_case_id,activity,minutes,engineer,date,notes
+manual,TC_001,write,18,SAMPLE,2026-12-26,SAMPLE - replace with your measured minutes
+manual,TC_002,write,12,SAMPLE,2026-12-26,SAMPLE - replace with your measured minutes
+manual,TC_003,write,8,SAMPLE,2026-12-26,SAMPLE - replace with your measured minutes
+manual,TC_004,write,12,SAMPLE,2026-12-26,SAMPLE - replace with your measured minutes
+manual,TC_005,write,10,SAMPLE,2026-12-26,SAMPLE - replace with your measured minutes
+manual,TC_006,write,15,SAMPLE,2026-12-26,SAMPLE - replace with your measured minutes
+manual,TC_201,write,20,SAMPLE,2026-12-27,SAMPLE - replace with your measured minutes
+manual,TC_202,write,10,SAMPLE,2026-12-27,SAMPLE - replace with your measured minutes
+manual,TC_203,write,10,SAMPLE,2026-12-27,SAMPLE - replace with your measured minutes
+manual,ALL,debug,25,SAMPLE,2026-12-27,SAMPLE - replace with your measured minutes
+manual,ALL,fix-after-ui-change,20,SAMPLE,2026-12-28,SAMPLE - replace with your measured minutes
+agent:rule-based,ALL,prepare-excel,15,SAMPLE,2026-12-28,SAMPLE - replace with your measured minutes
+agent:rule-based,ALL,review-generated,20,SAMPLE,2026-12-28,SAMPLE - replace with your measured minutes
+agent:rule-based,ALL,review-flagged-failures,10,SAMPLE,2026-12-28,SAMPLE - replace with your measured minutes

@@ -1,0 +1,314 @@
+{
+  "meta": {
+    "generated_at": "2026-12-12T12:51:55.332Z",
+    "input_file": "Evaluation_TestCases.xlsx",
+    "frameworks": [
+      "playwright",
+      "cypress"
+    ],
+    "providers": [
+      "rule-based"
+    ],
+    "sample_effort": true,
+    "notes": [
+      "Cypress is not installed, so Cypress scripts were generated and checked but not executed. Run `npm run setup:cypress` to include them."
+    ]
+  },
+  "scenarios": [
+    {
+      "name": "v1",
+      "kind": "baseline",
+      "description": "Original, correct application",
+      "expectFailing": []
+    },
+    {
+      "name": "ui-login-renamed",
+      "kind": "ui-change",
+      "description": "Login button renamed: #loginBtn \"Login\" → #signInBtn \"Sign In\"",
+      "expectFailing": []
+    },
+    {
+      "name": "ui-search-id-changed",
+      "kind": "ui-change",
+      "description": "Search button id changed: #searchBtn → #runSearch (same text)",
+      "expectFailing": []
+    },
+    {
+      "name": "ui-clinic-id-changed",
+      "kind": "ui-change",
+      "description": "Booking button id changed: #bookBtn → #bookAppointment (same text)",
+      "expectFailing": []
+    },
+    {
+      "name": "defect-valid-login-rejected",
+      "kind": "defect",
+      "description": "Valid credentials are rejected",
+      "expectFailing": [
+        "TC_001",
+        "TC_006"
+      ]
+    },
+    {
+      "name": "defect-no-wrong-password-error",
+      "kind": "defect",
+      "description": "Wrong password shows no error message",
+      "expectFailing": [
+        "TC_002"
+      ]
+    },
+    {
+      "name": "defect-empty-login-accepted",
+      "kind": "defect",
+      "description": "Empty username/password shows no validation message",
+      "expectFailing": [
+        "TC_003"
+      ]
+    },
+    {
+      "name": "defect-search-ignores-query",
+      "kind": "defect",
+      "description": "Search returns all products regardless of the query",
+      "expectFailing": [
+        "TC_004"
+      ]
+    },
+    {
+      "name": "defect-cart-not-updated",
+      "kind": "defect",
+      "description": "Add to Cart does not update the cart count",
+      "expectFailing": [
+        "TC_005"
+      ]
+    },
+    {
+      "name": "defect-dashboard-heading",
+      "kind": "defect",
+      "description": "Dashboard heading text changed to \"Home\"",
+      "expectFailing": [
+        "TC_001"
+      ]
+    },
+    {
+      "name": "defect-logout-broken",
+      "kind": "defect",
+      "description": "Logout clears the session but stays on the dashboard",
+      "expectFailing": [
+        "TC_006"
+      ]
+    },
+    {
+      "name": "defect-booking-wrong-confirmation",
+      "kind": "defect",
+      "description": "Booking confirmation omits the patient name",
+      "expectFailing": [
+        "TC_201"
+      ]
+    },
+    {
+      "name": "defect-consent-not-enforced",
+      "kind": "defect",
+      "description": "Booking is accepted without consent",
+      "expectFailing": [
+        "TC_203"
+      ]
+    },
+    {
+      "name": "defect-name-not-required",
+      "kind": "defect",
+      "description": "Patient name is not validated",
+      "expectFailing": [
+        "TC_202"
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "approach": "agent:rule-based",
+      "framework": "cypress",
+      "executed": false,
+      "tests": 9,
+      "baseline_pass_rate": 0,
+      "requirement_coverage": 0,
+      "ui_change": {
+        "runs": 27,
+        "pass_rate_initial": 0,
+        "pass_rate_final": 0,
+        "scripts_needing_fix": 27,
+        "repairs_applied": 0
+      },
+      "defects": {
+        "total": 10,
+        "detected": 0,
+        "mutation_score": 0,
+        "false_heals": 0,
+        "repairs_refused": 0,
+        "missed": [
+          "defect-valid-login-rejected",
+          "defect-no-wrong-password-error",
+          "defect-empty-login-accepted",
+          "defect-search-ignores-query",
+          "defect-cart-not-updated",
+          "defect-dashboard-heading",
+          "defect-logout-broken",
+          "defect-booking-wrong-confirmation",
+          "defect-consent-not-enforced",
+          "defect-name-not-required"
+        ],
+        "false_heal_scenarios": []
+      },
+      "review_items_baseline": 0,
+      "execution_ms_baseline": 0,
+      "effort": {
+        "minutes": 45,
+        "minutes_per_test": 5,
+        "sample_data": true,
+        "by_activity": {
+          "prepare-excel": 15,
+          "review-generated": 20,
+          "review-flagged-failures": 10
+        }
+      },
+      "agent": {
+        "approach": "agent:rule-based",
+        "generation_ms": 3171,
+        "ai_calls": 0,
+        "ai_tokens": 0,
+        "tests": 9,
+        "review_items": 0,
+        "reuse_rate": 100,
+        "generated_loc": 115
+      }
+    },
+    {
+      "approach": "manual",
+      "framework": "cypress",
+      "executed": false,
+      "tests": 9,
+      "baseline_pass_rate": 0,
+      "requirement_coverage": 0,
+      "ui_change": {
+        "runs": 27,
+        "pass_rate_initial": 0,
+        "pass_rate_final": 0,
+        "scripts_needing_fix": 27,
+        "repairs_applied": 0
+      },
+      "defects": {
+        "total": 10,
+        "detected": 0,
+        "mutation_score": 0,
+        "false_heals": 0,
+        "repairs_refused": 0,
+        "missed": [
+          "defect-valid-login-rejected",
+          "defect-no-wrong-password-error",
+          "defect-empty-login-accepted",
+          "defect-search-ignores-query",
+          "defect-cart-not-updated",
+          "defect-dashboard-heading",
+          "defect-logout-broken",
+          "defect-booking-wrong-confirmation",
+          "defect-consent-not-enforced",
+          "defect-name-not-required"
+        ],
+        "false_heal_scenarios": []
+      },
+      "review_items_baseline": 0,
+      "execution_ms_baseline": 0,
+      "effort": {
+        "minutes": 160,
+        "minutes_per_test": 17.8,
+        "sample_data": true,
+        "by_activity": {
+          "write": 115,
+          "debug": 25,
+          "fix-after-ui-change": 20
+        }
+      },
+      "manual_loc": 88
+    },
+    {
+      "approach": "agent:rule-based",
+      "framework": "playwright",
+      "executed": true,
+      "tests": 9,
+      "baseline_pass_rate": 100,
+      "requirement_coverage": 100,
+      "ui_change": {
+        "runs": 27,
+        "pass_rate_initial": 70.4,
+        "pass_rate_final": 100,
+        "scripts_needing_fix": 0,
+        "repairs_applied": 8
+      },
+      "defects": {
+        "total": 10,
+        "detected": 10,
+        "mutation_score": 100,
+        "false_heals": 0,
+        "repairs_refused": 1,
+        "missed": [],
+        "false_heal_scenarios": []
+      },
+      "review_items_baseline": 0,
+      "execution_ms_baseline": 3481,
+      "effort": {
+        "minutes": 45,
+        "minutes_per_test": 5,
+        "sample_data": true,
+        "by_activity": {
+          "prepare-excel": 15,
+          "review-generated": 20,
+          "review-flagged-failures": 10
+        }
+      },
+      "agent": {
+        "approach": "agent:rule-based",
+        "generation_ms": 3171,
+        "ai_calls": 0,
+        "ai_tokens": 0,
+        "tests": 9,
+        "review_items": 0,
+        "reuse_rate": 100,
+        "generated_loc": 115
+      }
+    },
+    {
+      "approach": "manual",
+      "framework": "playwright",
+      "executed": true,
+      "tests": 9,
+      "baseline_pass_rate": 100,
+      "requirement_coverage": 100,
+      "ui_change": {
+        "runs": 27,
+        "pass_rate_initial": 85.2,
+        "pass_rate_final": 85.2,
+        "scripts_needing_fix": 4,
+        "repairs_applied": 0
+      },
+      "defects": {
+        "total": 10,
+        "detected": 10,
+        "mutation_score": 100,
+        "false_heals": 0,
+        "repairs_refused": 0,
+        "missed": [],
+        "false_heal_scenarios": []
+      },
+      "review_items_baseline": 0,
+      "execution_ms_baseline": 3515,
+      "effort": {
+        "minutes": 160,
+        "minutes_per_test": 17.8,
+        "sample_data": true,
+        "by_activity": {
+          "write": 115,
+          "debug": 25,
+          "fix-after-ui-change": 20
+        }
+      },
+      "manual_loc": 88
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "ai-test-agent",
+  "version": "0.1.0",
+  "description": "AI-Driven Desktop Agent for End-to-End Test Generation (BITS WILP dissertation prototype)",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "sample:data": "tsx scripts/make-sample-data.ts",
+    "demo:site": "tsx src/demo/server.ts",
+    "demo": "tsx scripts/run-demo.ts",
+    "agent": "tsx src/cli.ts",
+    "ui": "tsx src/ui/server.ts",
+    "desktop": "npm run build && electron .",
+    "setup:browsers": "playwright install chromium",
+    "setup:cypress": "npm i -D cypress@16",
+    "evaluate": "tsx scripts/evaluate.ts",
+    "test:e2e": "node --import tsx --test tests/e2e/*.test.ts"
+  },
+  "dependencies": {
+    "@types/node": "^26.6.12",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.10",
+    "exceljs": "^4.4.0",
+    "playwright-core": "^1.63.0",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "cypress": "^16.5.1",
+    "electron": "^45.7.0",
+    "typescript": "^5.9.3"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}

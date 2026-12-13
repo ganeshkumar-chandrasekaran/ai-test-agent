@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>AI Test Agent – Evaluation</title>
+<style>
+.viz-root{color-scheme:light;--surface-1:#ffffff;--page:#f5f6f8;--text-primary:#191919;--text-secondary:#666666;--grid:#e6e6e6;--line:#e3e6ec;
+  --series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--bad:#b42318;--note:#fff4dc}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-1:#191919;--page:#111;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#333;--line:#2c2c2c;
+  --series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--bad:#ff8a80;--note:#3a2e12}}
+body{margin:0}.viz-root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--text-primary);padding:24px 32px;min-height:100vh}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 10px}p{color:var(--text-secondary);margin:4px 0}
+.charts{display:grid;grid-template-columns:minmax(0,720px);gap:16px}
+.chart{background:var(--surface-1);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0}
+.chart figcaption{display:flex;flex-direction:column;margin-bottom:6px}.chart figcaption span{font-size:12.5px;color:var(--text-secondary)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;margin:6px 0 4px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+svg{width:100%;height:auto}.grid{stroke:var(--grid);stroke-width:1}.tick{font-size:11px;fill:var(--text-secondary)}
+.glabel{font-size:12px;fill:var(--text-primary)}.val{font-size:11.5px;fill:var(--text-primary)}.mark:hover path{opacity:.85}
+table{border-collapse:collapse;background:var(--surface-1);font-size:12.5px;width:100%;border:1px solid var(--line)}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--text-secondary);font-weight:600}
+td.bad{color:var(--bad);font-weight:600}.note{background:var(--note);color:var(--text-primary);padding:8px 10px;border-radius:6px}.li{margin-left:8px}
+code{font-size:12px}
+</style></head><body><div class="viz-root">
+<h1>AI Test Agent – Evaluation</h1>
+<h2>Summary charts</h2>
+<div class="charts"><figure class="chart"><figcaption><b>Agent vs manual automation</b><span>Higher is better for every row · hover a bar for details · tables below hold all values</span></figcaption><div class="legend"><span class="lg"><i style="background:var(--series-1)"></i>Agent (rule-based) · playwright</span><span class="lg"><i style="background:var(--series-2)"></i>Manual automation · playwright</span></div>
+<svg viewBox="0 0 640 270" role="img" aria-label="Agent vs manual automation"><line x1="190" x2="190" y1="0" y2="248" class="grid"/><text x="190" y="264" class="tick" text-anchor="middle">0%</text><line x1="387" x2="387" y1="0" y2="248" class="grid"/><text x="387" y="264" class="tick" text-anchor="middle">50%</text><line x1="584" x2="584" y1="0" y2="248" class="grid"/><text x="584" y="264" class="tick" text-anchor="middle">100%</text><text x="180" y="27" class="glabel" text-anchor="end">Correct app – pass rate</text><g class="mark"><title>Agent (rule-based) · playwright: 100% of tests pass</title><rect x="190" y="7" width="394" height="16" fill="transparent"/><path d="M190,8 h390 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-390 z" fill="var(--series-1)"/><text x="590" y="19" class="val">100%</text></g><g class="mark"><title>Manual automation · playwright: 100% of tests pass</title><rect x="190" y="23" width="394" height="16" fill="transparent"/><path d="M190,24 h390 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-390 z" fill="var(--series-2)"/><text x="590" y="35" class="val">100%</text></g><text x="180" y="75" class="glabel" text-anchor="end">UI change – before repair</text><g class="mark"><title>Agent (rule-based) · playwright: 70.4% pass before repair</title><rect x="190" y="55" width="394" height="16" fill="transparent"/><path d="M190,56 h273.37600000000003 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-273.37600000000003 z" fill="var(--series-1)"/><text x="473.37600000000003" y="67" class="val">70.4%</text></g><g class="mark"><title>Manual automation · playwright: 85.2% pass before repair</title><rect x="190" y="71" width="394" height="16" fill="transparent"/><path d="M190,72 h331.688 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-331.688 z" fill="var(--series-2)"/><text x="531.688" y="83" class="val">85.2%</text></g><text x="180" y="123" class="glabel" text-anchor="end">UI change – after repair</text><g class="mark"><title>Agent (rule-based) · playwright: 100% pass after repair (8 repairs)</title><rect x="190" y="103" width="394" height="16" fill="transparent"/><path d="M190,104 h390 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-390 z" fill="var(--series-1)"/><text x="590" y="115" class="val">100%</text></g><g class="mark"><title>Manual automation · playwright: 85.2% pass after repair (0 repairs)</title><rect x="190" y="119" width="394" height="16" fill="transparent"/><path d="M190,120 h331.688 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-331.688 z" fill="var(--series-2)"/><text x="531.688" y="131" class="val">85.2%</text></g><text x="180" y="171" class="glabel" text-anchor="end">Defects detected</text><g class="mark"><title>Agent (rule-based) · playwright: 10/10 defects detected, 0 false heals</title><rect x="190" y="151" width="394" height="16" fill="transparent"/><path d="M190,152 h390 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-390 z" fill="var(--series-1)"/><text x="590" y="163" class="val">100%</text></g><g class="mark"><title>Manual automation · playwright: 10/10 defects detected, 0 false heals</title><rect x="190" y="167" width="394" height="16" fill="transparent"/><path d="M190,168 h390 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-390 z" fill="var(--series-2)"/><text x="590" y="179" class="val">100%</text></g><text x="180" y="219" class="glabel" text-anchor="end">Requirement coverage</text><g class="mark"><title>Agent (rule-based) · playwright: 100% of requirements have a passing test</title><rect x="190" y="199" width="394" height="16" fill="transparent"/><path d="M190,200 h390 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-390 z" fill="var(--series-1)"/><text x="590" y="211" class="val">100%</text></g><g class="mark"><title>Manual automation · playwright: 100% of requirements have a passing test</title><rect x="190" y="215" width="394" height="16" fill="transparent"/><path d="M190,216 h390 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-390 z" fill="var(--series-2)"/><text x="590" y="227" class="val">100%</text></g></svg></figure></div>
+<p>Generated 2026-12-12T12:51:55.332Z · input <code>Evaluation_TestCases.xlsx</code> · frameworks: playwright, cypress · agent planners: rule-based</p>
+<p class="note"><b>Effort figures use SAMPLE rows from <code>evaluation/effort-log.csv</code>. Replace them with measured minutes before quoting them.</b></p>
+<p class="note">Cypress is not installed, so Cypress scripts were generated and checked but not executed. Run <code>npm run setup:cypress</code> to include them.</p>
+<h2>Table 1 – Scenarios</h2>
+<table><thead><tr><th>Scenario</th><th>Type</th><th>Description</th><th>Tests that must fail</th></tr></thead><tbody>
+<tr><td class="">v1</td><td class="">baseline</td><td class="">Original, correct application</td><td class="">–</td></tr>
+<tr><td class="">ui-login-renamed</td><td class="">ui-change</td><td class="">Login button renamed: #loginBtn &quot;Login&quot; → #signInBtn &quot;Sign In&quot;</td><td class="">–</td></tr>
+<tr><td class="">ui-search-id-changed</td><td class="">ui-change</td><td class="">Search button id changed: #searchBtn → #runSearch (same text)</td><td class="">–</td></tr>
+<tr><td class="">ui-clinic-id-changed</td><td class="">ui-change</td><td class="">Booking button id changed: #bookBtn → #bookAppointment (same text)</td><td class="">–</td></tr>
+<tr><td class="">defect-valid-login-rejected</td><td class="">defect</td><td class="">Valid credentials are rejected</td><td class="">TC_001, TC_006</td></tr>
+<tr><td class="">defect-no-wrong-password-error</td><td class="">defect</td><td class="">Wrong password shows no error message</td><td class="">TC_002</td></tr>
+<tr><td class="">defect-empty-login-accepted</td><td class="">defect</td><td class="">Empty username/password shows no validation message</td><td class="">TC_003</td></tr>
+<tr><td class="">defect-search-ignores-query</td><td class="">defect</td><td class="">Search returns all products regardless of the query</td><td class="">TC_004</td></tr>
+<tr><td class="">defect-cart-not-updated</td><td class="">defect</td><td class="">Add to Cart does not update the cart count</td><td class="">TC_005</td></tr>
+<tr><td class="">defect-dashboard-heading</td><td class="">defect</td><td class="">Dashboard heading text changed to &quot;Home&quot;</td><td class="">TC_001</td></tr>
+<tr><td class="">defect-logout-broken</td><td class="">defect</td><td class="">Logout clears the session but stays on the dashboard</td><td class="">TC_006</td></tr>
+<tr><td class="">defect-booking-wrong-confirmation</td><td class="">defect</td><td class="">Booking confirmation omits the patient name</td><td class="">TC_201</td></tr>
+<tr><td class="">defect-consent-not-enforced</td><td class="">defect</td><td class="">Booking is accepted without consent</td><td class="">TC_203</td></tr>
+<tr><td class="">defect-name-not-required</td><td class="">defect</td><td class="">Patient name is not validated</td><td class="">TC_202</td></tr>
+</tbody></table>
+<h2>Table 2 – Correctness, robustness and coverage</h2>
+<table><thead><tr><th>Approach</th><th>Framework</th><th>Pass rate (correct app)</th><th>Requirement coverage</th><th>UI-change pass rate (before → after repair)</th><th>Defects detected (mutation score)</th><th>False heals</th><th>Repairs refused on defects</th><th>Review items</th></tr></thead><tbody>
+<tr><td class="">Agent (rule-based)</td><td class="">playwright</td><td class="">100%</td><td class="">100%</td><td class="">70.4% → 100%</td><td class="">10/10 (100%)</td><td class="">0</td><td class="">1</td><td class="">0</td></tr>
+<tr><td class="">Manual automation</td><td class="">playwright</td><td class="">100%</td><td class="">100%</td><td class="">85.2% → 85.2%</td><td class="">10/10 (100%)</td><td class="">0</td><td class="">–</td><td class="">0</td></tr>
+</tbody></table>
+<h2>Table 3 – Time, effort and AI cost</h2>
+<table><thead><tr><th>Approach</th><th>Framework</th><th>Effort (min, from log)</th><th>Min per test</th><th>Scripts needing manual fix after UI changes</th><th>Generation time (agent)</th><th>Execution time (correct app)</th><th>AI calls / tokens per test</th><th>Code written by hand (LOC)</th></tr></thead><tbody>
+<tr><td class="">Agent (rule-based)</td><td class="">playwright</td><td class="">45 (SAMPLE)</td><td class="">5</td><td class="">0</td><td class="">3.2 s</td><td class="">3.5 s</td><td class="">0.00 / 0</td><td class="">0</td></tr>
+<tr><td class="">Manual automation</td><td class="">playwright</td><td class="">160 (SAMPLE)</td><td class="">17.8</td><td class="">4</td><td class="">–</td><td class="">3.5 s</td><td class="">–</td><td class="">88</td></tr>
+</tbody></table>
+<h2>Table 4 – Results per scenario</h2>
+<table><thead><tr><th>Scenario</th><th>Type</th><th>Agent (rule-based) · playwright</th><th>Manual automation · playwright</th></tr></thead><tbody>
+<tr><td class="">v1</td><td class="">baseline</td><td class="">9/9 pass</td><td class="">9/9 pass</td></tr>
+<tr><td class="">ui-login-renamed</td><td class="">ui-change</td><td class="">9/9 pass (4 repaired)</td><td class="">5/9 pass</td></tr>
+<tr><td class="">ui-search-id-changed</td><td class="">ui-change</td><td class="">9/9 pass (1 repaired)</td><td class="">9/9 pass</td></tr>
+<tr><td class="">ui-clinic-id-changed</td><td class="">ui-change</td><td class="">9/9 pass (3 repaired)</td><td class="">9/9 pass</td></tr>
+<tr><td class="">defect-valid-login-rejected</td><td class="">defect</td><td class="">detected</td><td class="">detected</td></tr>
+<tr><td class="">defect-no-wrong-password-error</td><td class="">defect</td><td class="">detected</td><td class="">detected</td></tr>
+<tr><td class="">defect-empty-login-accepted</td><td class="">defect</td><td class="">detected</td><td class="">detected</td></tr>
+<tr><td class="">defect-search-ignores-query</td><td class="">defect</td><td class="">detected</td><td class="">detected</td></tr>
+<tr><td class="">defect-cart-not-updated</td><td class="">defect</td><td class="">detected</td><td class="">detected</td></tr>
+<tr><td class="">defect-dashboard-heading</td><td class="">defect</td><td class="">detected</td><td class="">detected</td></tr>
+<tr><td class="">defect-logout-broken</td><td class="">defect</td><td class="">detected</td><td class="">detected</td></tr>
+<tr><td class="">defect-booking-wrong-confirmation</td><td class="">defect</td><td class="">detected</td><td class="">detected</td></tr>
+<tr><td class="">defect-consent-not-enforced</td><td class="">defect</td><td class="">detected</td><td class="">detected</td></tr>
+<tr><td class="">defect-name-not-required</td><td class="">defect</td><td class="">detected</td><td class="">detected</td></tr>
+</tbody></table>
+<p>Cross-framework reuse: 100% of test cases produced approved scripts for every selected framework from one common plan.</p>
+<p>Not executed in this run (runner not installed): Agent (rule-based) · cypress, Manual automation · cypress.</p>
+<h2>How to read these numbers</h2>
+<p class="li"><b>Pass rate (correct app)</b>: share of tests that pass on the unchanged application. Below 100% means false failures.</p>
+<p class="li"><b>UI-change pass rate</b>: tests run against versions whose markup changed but whose behaviour is still correct. The agent may repair locators; manual scripts are not changed.</p>
+<p class="li"><b>Mutation score</b>: share of injected application defects that make at least one of the expected tests fail. Higher is better.</p>
+<p class="li"><b>False heals</b>: defects where an automatic repair made a test pass and so hid the defect. This must be 0.</p>
+<p class="li"><b>Repairs refused on defects</b>: failures on defective versions where the agent analysed a repair but rejected it for lack of evidence (correct behaviour).</p>
+<p class="li"><b>Effort</b>: minutes recorded in <code>evaluation/effort-log.csv</code> (writing/debugging/fixing for manual; preparing Excel and reviewing for the agent).</p>
+</div></body></html>

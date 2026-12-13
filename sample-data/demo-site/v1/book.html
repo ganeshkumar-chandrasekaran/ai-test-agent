@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ClinicBook – Book an appointment</title><link rel="stylesheet" href="styles.css"><script src="clinic.js"></script></head>
+<body><header><strong>ClinicBook</strong><nav><a href="index.html">DemoShop</a></nav></header>
+<main>
+  <h1>Book an appointment</h1>
+  <form id="bookingForm" onsubmit="onBook(event)" novalidate>
+    <label for="patientName">Patient name</label>
+    <input id="patientName" name="patientName" type="text" placeholder="Full name">
+    <label for="department">Department</label>
+    <select id="department" name="department">
+      <option value="">Select a department</option>
+      <option>Cardiology</option>
+      <option>Dermatology</option>
+      <option>Orthopaedics</option>
+    </select>
+    <label for="apptDate">Preferred date</label>
+    <input id="apptDate" name="apptDate" type="date">
+    <label class="check-label"><input id="consent" name="consent" type="checkbox"> I agree to the clinic terms</label>
+    <button id="bookBtn" type="submit">Book appointment</button>
+    <p id="bookingMessage" role="status" aria-live="polite"></p>
+  </form>
+</main></body></html>

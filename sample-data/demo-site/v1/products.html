@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>DemoShop – Products</title><link rel="stylesheet" href="styles.css"><script src="app.js"></script></head>
+<body><header><strong>DemoShop</strong><nav><a href="login.html">Login</a><span style="margin-left:16px">Cart: <span id="cartCount" aria-label="Cart count">0</span></span></nav></header>
+<main>
+  <h1>Products</h1>
+  <label for="searchInput">Search products</label>
+  <input id="searchInput" name="search" type="search" placeholder="Search products">
+  <button id="searchBtn" type="button" onclick="onSearch()">Search</button>
+  <p id="resultSummary" aria-live="polite"></p>
+  <div id="productList"></div>
+  <script>renderProducts(PRODUCTS);</script>
+</main></body></html>

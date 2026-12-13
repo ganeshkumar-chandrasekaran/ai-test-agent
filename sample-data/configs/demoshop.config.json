@@ -1,0 +1,11 @@
+{
+  "app_name": "DemoShop",
+  "start_url": "http://localhost:4173/login.html",
+  "credentials": {
+    "username": "env:DEMO_USERNAME",
+    "password": "env:DEMO_PASSWORD"
+  },
+  "id_prefix": { "requirement": "REQ", "test_case": "TC", "start": 401 },
+  "exploration": { "submit_empty_form": true, "try_wrong_password": true, "log_in": true },
+  "max_test_cases": 8
+}

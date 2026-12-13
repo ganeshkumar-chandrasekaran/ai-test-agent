@@ -1,0 +1,8 @@
+{
+  "app_name": "ClinicBook",
+  "start_url": "http://localhost:4173/book.html",
+  "credentials": {},
+  "id_prefix": { "requirement": "REQ", "test_case": "TC", "start": 501 },
+  "exploration": { "submit_empty_form": true, "try_wrong_password": false, "log_in": false },
+  "max_test_cases": 6
+}

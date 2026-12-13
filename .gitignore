@@ -1,0 +1,11 @@
+node_modules/
+dist/
+output/
+scratch/
+.env
+cypress-check.log
+.DS_Store
+# never commit presentations or Office lock files
+*.ppt
+*.pptx
+~$*

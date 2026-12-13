@@ -1,0 +1,21 @@
+Req ID,TC ID,Test Case Name,App URL,Severity,Prerequisites,Data,Test Steps,Expected Outcome,Module
+REQ_001,TC_001,Valid user can log in,http://localhost:4173/login.html,High,Registered user exists,username=DEMO_USERNAME; password=DEMO_PASSWORD,"1. Open the login page
+2. Enter username
+3. Enter password
+4. Click Login",Dashboard heading is visible,"login, smoke"
+REQ_001,TC_002,Login fails with wrong password,http://localhost:4173/login.html,High,Registered user exists,username=DEMO_USERNAME; password=DEMO_INVALID_PASSWORD,"1. Open the login page
+2. Enter username
+3. Enter password
+4. Click Login","Error message ""Invalid username or password"" is displayed","login, negative"
+REQ_002,TC_003,Login requires username and password,http://localhost:4173/login.html,Medium,,,"1. Open the login page
+2. Click Login without entering any details","Error message ""Username and password are required"" is displayed","login, validation"
+REQ_003,TC_004,Search returns matching products,http://localhost:4173/products.html,Medium,Product catalogue contains laptops,,"1. Open the products page
+2. Enter ""Laptop"" in the search box
+3. Click Search","Result summary shows ""2 products found""",search
+REQ_004,TC_005,Add a product to the cart,http://localhost:4173/products.html,Low,Cart is empty,,"1. Open the products page
+2. Click Add to Cart for the first product","Cart count shows ""1""",cart
+REQ_005,TC_006,User can log out,http://localhost:4173/login.html,Medium,Registered user exists,username=DEMO_USERNAME; password=DEMO_PASSWORD,"1. Open the login page
+2. Enter username
+3. Enter password
+4. Click Login
+5. Click Logout",Login heading is visible,"login, multi-page"
