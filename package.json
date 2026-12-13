@@ -1,7 +1,7 @@
 {
   "name": "ai-test-agent",
   "version": "0.1.0",
-  "description": "AI-Driven Desktop Agent for End-to-End Test Generation (BITS WILP dissertation prototype)",
+  "description": "AI-Driven Desktop Agent for End-to-End Test Generation (early-stage prototype)",
   "main": "desktop/main.cjs",
   "scripts": {
     "build": "tsc -p tsconfig.json",

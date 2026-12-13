@@ -14,7 +14,7 @@ AI Test Agent is a desktop application that reads manual test cases from Excel/C
 
 ![The desktop app after a run: 3 tests broken by a renamed button were repaired, 1 real change went to human review](docs/images/desktop-app.png)
 
-> Prototype for an M.Tech (AI & ML) dissertation, BITS Pilani WILP: *AI-Driven Desktop Agent for End-to-End Test Generation*.
+> **Status: early-stage prototype.** This is a first step toward an AI-driven desktop agent for end-to-end test generation. The core flow works end to end and has been evaluated on two demo applications. It has not yet been tried on large real-world applications, and the APIs, file formats and UI may still change. Feedback and ideas are welcome.
 
 ---
 
@@ -325,4 +325,4 @@ npm run typecheck
 
 ## Author
 
-**Ganeshkumar Chandrasekaran** · M.Tech (AI & ML), BITS Pilani WILP · [@ganeshkumar-chandrasekaran](https://github.com/ganeshkumar-chandrasekaran)
+**Ganeshkumar Chandrasekaran** · [@ganeshkumar-chandrasekaran](https://github.com/ganeshkumar-chandrasekaran)

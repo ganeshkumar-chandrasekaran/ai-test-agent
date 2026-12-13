@@ -1,5 +1,5 @@
 /**
- * Renders evaluation results as Markdown (to paste into the dissertation) and HTML (charts).
+ * Renders evaluation results as Markdown (to paste into a report) and HTML (charts).
  */
 import type { ApproachMetrics, ScenarioInfo, TestRecord } from './metrics.js';
 
