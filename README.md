@@ -59,7 +59,7 @@ This agent keeps the team's test cases and IDs, produces both frameworks from on
 
 ## How it works
 
-![How it works: the input and output of every step, following test case TC_001 'Valid user can log in'](docs/images/how-it-works.png)
+![How it works: the Excel row, the JSON files and the script the agent produces at every step, following test case TC_001 'Valid user can log in'](docs/images/how-it-works.png)
 
 <sub>Diagram source: [docs/diagrams/how-it-works.html](docs/diagrams/how-it-works.html). Edit it and take a screenshot to update the image.</sub>
 

@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
 <style>
-  :root{--ink:#1f2933;--muted:#52606d;--line:#9aa5b1;--ai:#2f5d93;--ai-bg:#eef4fd;--code:#5b6b7b;--code-bg:#f6f7f9;
+  :root{--ink:#1f2933;--muted:#52606d;--ai:#2f5d93;--ai-bg:#eef4fd;--code:#5b6b7b;--code-bg:#f6f7f9;
         --person:#b26a00;--person-bg:#fff6e8;--done:#2e7d32;--done-bg:#edf8f0;}
   *{box-sizing:border-box}
   body{margin:0;background:#fff;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);}
-  #page{width:920px;padding:28px 60px 34px;position:relative}
-  h1{font-size:22px;margin:0 0 4px}
-  .sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+  #page{width:940px;padding:28px 62px 34px;position:relative}
+  h1{font-size:23px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px;line-height:1.45}
   .legend{display:flex;gap:18px;font-size:13px;color:var(--muted);margin-bottom:22px}
   .legend span{display:inline-flex;align-items:center;gap:6px}
   .sw{display:inline-block;width:14px;height:14px;border-radius:3px;border:2px solid}
-  .row{display:flex;gap:28px;justify-content:center;margin-bottom:38px;position:relative;z-index:1}
-  .card{background:var(--code-bg);border:2px solid var(--code);border-radius:10px;padding:12px 14px 13px;width:620px}
-  .row.two .card{width:386px}
+  .row{display:flex;gap:24px;justify-content:center;margin-bottom:40px;position:relative;z-index:1}
+  .card{background:var(--code-bg);border:2px solid var(--code);border-radius:10px;padding:12px 14px 13px;width:816px}
+  .row.two .card{width:396px}
   .card.ai{background:var(--ai-bg);border-color:var(--ai)}
   .card.person{background:var(--person-bg);border-color:var(--person)}
   .card.done{background:var(--done-bg);border-color:var(--done)}
@@ -21,22 +21,35 @@
   .num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--code);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
   .ai .num{background:var(--ai)} .person .num{background:var(--person)} .done .num{background:var(--done)}
   .title{font-weight:700;font-size:16px}
-  .tag{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:20px;background:#fff;border:1px solid currentColor;color:var(--code)}
+  .tag{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:20px;background:#fff;border:1px solid currentColor;color:var(--code);white-space:nowrap}
   .ai .tag{color:var(--ai)} .person .tag{color:var(--person)} .done .tag{color:var(--done)}
-  .what{font-size:13.5px;line-height:1.45;color:var(--ink);margin:0 0 9px}
-  .io{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .row.two .io{grid-template-columns:1fr}
-  .box{background:#fff;border:1px solid #d9dee4;border-radius:7px;padding:7px 9px;font-size:12.5px;line-height:1.45}
-  .lbl{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;margin-bottom:3px}
+  .what{font-size:13.5px;line-height:1.45;margin:0 0 9px}
+  .io{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+  .io.stack{grid-template-columns:1fr}
+  .box{background:#fff;border:1px solid #d9dee4;border-radius:7px;padding:7px 9px 8px;font-size:12.5px;line-height:1.45;min-width:0}
+  .box.wide{grid-column:1 / -1}
+  .lbl{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;margin-bottom:4px}
   .in .lbl{color:#7b8794} .out .lbl{color:var(--done)}
-  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:11.5px;background:#eef1f4;padding:0 3px;border-radius:3px;white-space:nowrap}
-  ul{margin:2px 0 0;padding-left:16px} li{margin:1px 0}
+  .lbl small{font-weight:600;letter-spacing:0;color:var(--muted);font-size:11px;margin-left:6px}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:11.5px;background:#eef1f4;padding:0 3px;border-radius:3px}
+  pre{margin:4px 0 0;background:#f8fafc;border:1px solid #e4e8ed;border-radius:6px;padding:7px 9px;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:11px;line-height:1.5;white-space:pre-wrap;word-break:break-word;color:#243b53}
+  pre + pre{margin-top:6px}
+  .k{color:#2f5d93} .s{color:#2e7d32} .n{color:#b26a00} .b{color:#8e3b9e} .c{color:#7b8794;font-style:italic} .kw{color:#8e3b9e;font-weight:600}
+  .hl{background:#fff3c4;border-radius:2px}
+  table.xl{border-collapse:collapse;width:100%;font-size:11px;line-height:1.35;table-layout:fixed;margin-top:4px}
+  table.xl th,table.xl td{border:1px solid #c8ced6;padding:4px 5px;vertical-align:top;overflow-wrap:anywhere}
+  table.xl .hdr{overflow-wrap:normal;word-break:normal}
+  table.xl .colh{background:#eef1f4;color:#7b8794;font-weight:500;text-align:center;padding:2px}
+  table.xl .rowh{background:#eef1f4;color:#7b8794;text-align:center;font-weight:500}
+  table.xl .hdr{background:#e6f2ea;font-weight:700;color:#1d5b31}
+  table.xl td.v{background:#fff}
+  .note{font-size:12px;color:var(--muted);margin-top:6px}
   svg#arrows{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
   .elabel{font-size:12px;fill:var(--ink);font-weight:600}
 </style></head>
 <body><div id="page">
   <h1>How it works</h1>
-  <p class="sub">One test case, <b>TC_001 “Valid user can log in”</b> (requirement REQ_001), followed through every step.</p>
+  <p class="sub">One test case, <b>TC_001 “Valid user can log in”</b> (requirement REQ_001), followed through every step. The files shown are the real ones the agent wrote for it. In this run the site’s <b>Login</b> button had been renamed to <b>Sign In</b>, so you can see a repair too.</p>
   <div class="legend">
     <span><i class="sw" style="border-color:var(--ai);background:var(--ai-bg)"></i>AI model used</span>
     <span><i class="sw" style="border-color:var(--code);background:var(--code-bg)"></i>Plain code</span>
@@ -44,110 +57,286 @@
     <span><i class="sw" style="border-color:var(--done);background:var(--done-bg)"></i>Final output</span>
   </div>
 
-  <div class="row two">
-    <div class="card" id="srcA">
-      <div class="head"><div class="num">A</div><div class="title">Tester writes test cases</div><div class="tag">EXCEL / CSV</div></div>
-      <p class="what">A tester fills one row per test case in Excel or CSV: ID, requirement, URL, test data, numbered steps and the expected result.</p>
-      <div class="io"><div class="box out"><span class="lbl">OUTPUT</span><code>Login_TestCases.xlsx</code>, e.g. row TC_001 → REQ_001, steps 1–4, expected “Dashboard heading is visible”</div></div>
+  <div class="row"><div class="card" id="srcA">
+    <div class="head"><div class="num">A</div><div class="title">A tester writes the test cases in Excel</div><div class="tag">EXCEL / CSV</div></div>
+    <p class="what">One row per test case. Test data holds only the <i>names</i> of secrets (<code>DEMO_PASSWORD</code>), never the real password. Steps are numbered inside one cell (Alt+Enter for a new line).</p>
+    <div class="box out"><span class="lbl">OUTPUT<small>Login_TestCases.xlsx · sheet “TestCases”</small></span>
+      <table class="xl">
+        <colgroup><col style="width:22px"><col style="width:82px"><col style="width:52px"><col style="width:64px"><col style="width:92px"><col style="width:52px"><col style="width:78px"><col style="width:100px"><col style="width:92px"><col style="width:76px"><col style="width:48px"></colgroup>
+        <tr><td class="colh"></td><td class="colh">A</td><td class="colh">B</td><td class="colh">C</td><td class="colh">D</td><td class="colh">E</td><td class="colh">F</td><td class="colh">G</td><td class="colh">H</td><td class="colh">I</td><td class="colh">J</td></tr>
+        <tr><td class="rowh">1</td><td class="hdr">Requirement ID</td><td class="hdr">Test Case ID</td><td class="hdr">Title</td><td class="hdr">URL</td><td class="hdr">Priority</td><td class="hdr">Pre&shy;conditions</td><td class="hdr">Test Data</td><td class="hdr">Steps</td><td class="hdr">Expected Result</td><td class="hdr">Tags</td></tr>
+        <tr><td class="rowh">2</td><td class="v">REQ_001</td><td class="v">TC_001</td><td class="v">Valid user can log in</td><td class="v">http://localhost:4173/<br>login.html</td><td class="v">High</td><td class="v">Registered user exists</td><td class="v">username=<wbr>DEMO_USERNAME;<br>password=<wbr>DEMO_PASSWORD</td><td class="v">1. Open the login page<br>2. Enter username<br>3. Enter password<br>4. Click Login</td><td class="v">Dashboard heading is visible</td><td class="v">login, smoke</td></tr>
+        <tr><td class="rowh">3</td><td class="v" colspan="10" style="color:#7b8794;text-align:center">… 5 more test cases, TC_002 – TC_006 (wrong password, empty fields, product search, logout …)</td></tr>
+      </table>
     </div>
-    <div class="card ai" id="srcB">
-      <div class="head"><div class="num">0</div><div class="title">AI drafts the test cases</div><div class="tag">AI · OPTIONAL</div></div>
-      <p class="what">The agent opens the app, collects evidence (fields, error messages, page after login), and the AI writes test cases that are checked against that evidence.</p>
-      <div class="io">
-        <div class="box in"><span class="lbl">INPUT</span><code>demoshop.config.json</code> (URL, login as env names) + request “test the login page”</div>
-        <div class="box out"><span class="lbl">OUTPUT</span><code>DemoShop_TestCases.xlsx</code> with valid login, wrong password, empty fields</div>
+  </div></div>
+
+  <div class="row"><div class="card ai" id="srcB">
+    <div class="head"><div class="num">0</div><div class="title">Or: AI drafts the test cases for you</div><div class="tag">AI · OPTIONAL</div></div>
+    <p class="what">Instead of writing Excel by hand, give a config file and a plain-English request. The agent opens the app and collects evidence (fields, error messages, the page after login). The AI writes test cases, and code checks each one against that evidence before saving the Excel file.</p>
+    <div class="io">
+      <div class="box in"><span class="lbl">INPUT<small>demoshop.config.json + request</small></span>
+<pre>{
+  <span class="k">"app_name"</span>: <span class="s">"DemoShop"</span>,
+  <span class="k">"start_url"</span>: <span class="s">"http://localhost:4173/login.html"</span>,
+  <span class="k">"credentials"</span>: {
+    <span class="k">"username"</span>: <span class="s">"env:DEMO_USERNAME"</span>,
+    <span class="k">"password"</span>: <span class="s">"env:DEMO_PASSWORD"</span>
+  }
+}</pre>
+<pre>Request: <span class="s">"Test the login page: valid login,
+wrong password and empty fields"</span></pre></div>
+      <div class="box out"><span class="lbl">OUTPUT<small>DemoShop_TestCases_&lt;time&gt;.xlsx</small></span>
+        <table class="xl">
+          <colgroup><col style="width:22px"><col style="width:54px"><col><col></colgroup>
+          <tr><td class="colh"></td><td class="colh">B</td><td class="colh">C</td><td class="colh">I</td></tr>
+          <tr><td class="rowh">1</td><td class="hdr">Test Case ID</td><td class="hdr">Title</td><td class="hdr">Expected Result</td></tr>
+          <tr><td class="rowh">2</td><td class="v">DS_001</td><td class="v">Valid login opens the dashboard</td><td class="v">Dashboard heading is visible</td></tr>
+          <tr><td class="rowh">3</td><td class="v">DS_002</td><td class="v">Wrong password is rejected</td><td class="v">“Invalid username or password” is shown</td></tr>
+          <tr><td class="rowh">4</td><td class="v">DS_003</td><td class="v">Empty fields are rejected</td><td class="v">“Username and password are required” is shown</td></tr>
+        </table>
+        <div class="note">Same columns A–J as the tester’s file (only 3 shown), so steps 1–9 work the same way.</div>
       </div>
     </div>
-  </div>
+  </div></div>
 
   <div class="row"><div class="card" id="s1">
     <div class="head"><div class="num">1</div><div class="title">Import</div><div class="tag">CODE</div></div>
-    <p class="what">Reads the Excel/CSV file, recognises column names even when worded differently (“TC ID”, “Test Case Id”), and splits numbered steps into a list.</p>
+    <p class="what">Reads the Excel or CSV file and maps each column to a standard field, even when the header is worded differently (“TC ID”, “Test Case Id” and “Test Case ID” all mean <code>test_case_id</code>). Numbered steps in one cell are split into a list.</p>
     <div class="io">
-      <div class="box in"><span class="lbl">INPUT</span><code>Login_TestCases.xlsx</code></div>
-      <div class="box out"><span class="lbl">OUTPUT</span>Rows in standard columns. TC_001 steps: Open the login page · Enter username · Enter password · Click Login</div>
+      <div class="box in"><span class="lbl">INPUT</span><code>Login_TestCases.xlsx</code>, sheet “TestCases”, 6 data rows</div>
+      <div class="box out"><span class="lbl">OUTPUT<small>row 2, mapped</small></span>
+<pre><span class="c">Excel column           →  standard field</span>
+A Requirement ID       →  <span class="k">requirement_id</span>
+B Test Case ID         →  <span class="k">test_case_id</span>
+G Test Data            →  <span class="k">test_data</span>  (split on “;”)
+H Steps “1. … 4. …”    →  <span class="k">steps</span>      (4 items)
+I Expected Result      →  <span class="k">expected_results</span></pre></div>
     </div>
   </div></div>
 
   <div class="row"><div class="card" id="s2">
-    <div class="head"><div class="num">2</div><div class="title">Validate</div><div class="tag">CODE</div></div>
-    <p class="what">Checks required fields, unique IDs and valid URLs. Passwords may only appear as names of secrets, never as values. Bad rows are reported and skipped.</p>
+    <div class="head"><div class="num">2</div><div class="title">Validate → common JSON</div><div class="tag">CODE</div></div>
+    <p class="what">Checks every row: required fields present, IDs unique, URL valid, and test data holding secret <i>names</i> only. Valid rows become one JSON file each, the common format every later step reads. Invalid rows are listed with the reason and skipped.</p>
     <div class="io">
-      <div class="box in"><span class="lbl">INPUT</span>Rows from step 1</div>
-      <div class="box out"><span class="lbl">OUTPUT</span><code>TC_001.json</code> (common format) with <code>password=DEMO_PASSWORD</code>, plus a list of rejected rows and why</div>
+      <div class="box in"><span class="lbl">INPUT</span>The 6 mapped rows from step 1</div>
+      <div class="box out"><span class="lbl">OUTPUT<small>validation-report.json</small></span>
+<pre>{
+  <span class="k">"file"</span>: <span class="s">"Login_TestCases.xlsx"</span>,
+  <span class="k">"totalRows"</span>: <span class="n">6</span>, <span class="k">"valid"</span>: <span class="n">6</span>, <span class="k">"issues"</span>: []
+}</pre></div>
+      <div class="box out wide"><span class="lbl">OUTPUT<small>01-import/testcases/TC_001.json</small></span>
+<pre>{
+  <span class="k">"schema_version"</span>: <span class="s">"1.0"</span>,
+  <span class="k">"requirement_id"</span>: <span class="s">"REQ_001"</span>,
+  <span class="k">"test_case_id"</span>: <span class="s">"TC_001"</span>,
+  <span class="k">"title"</span>: <span class="s">"Valid user can log in"</span>,
+  <span class="k">"application_url"</span>: <span class="s">"http://localhost:4173/login.html"</span>,
+  <span class="k">"priority"</span>: <span class="s">"High"</span>,
+  <span class="k">"preconditions"</span>: [<span class="s">"Registered user exists"</span>],
+  <span class="k">"test_data"</span>: { <span class="k">"username"</span>: <span class="s hl">"DEMO_USERNAME"</span>, <span class="k">"password"</span>: <span class="s hl">"DEMO_PASSWORD"</span> },   <span class="c">← names of secrets, not values</span>
+  <span class="k">"steps"</span>: [<span class="s">"Open the login page"</span>, <span class="s">"Enter username"</span>, <span class="s">"Enter password"</span>, <span class="s">"Click Login"</span>],
+  <span class="k">"expected_results"</span>: [<span class="s">"Dashboard heading is visible"</span>],
+  <span class="k">"tags"</span>: [<span class="s">"login"</span>, <span class="s">"smoke"</span>],
+  <span class="k">"source"</span>: { <span class="k">"file"</span>: <span class="s">"Login_TestCases.xlsx"</span>, <span class="k">"sheet"</span>: <span class="s">"TestCases"</span>, <span class="k">"row"</span>: <span class="n">2</span> }
+}</pre></div>
     </div>
   </div></div>
 
   <div class="row"><div class="card" id="s3">
     <div class="head"><div class="num">3</div><div class="title">Inspect the page</div><div class="tag">CODE</div></div>
-    <p class="what">Opens the page in a headless browser and lists every real element with its id, role, label and text. Later pages are reached by replaying earlier steps.</p>
-    <div class="io">
-      <div class="box in"><span class="lbl">INPUT</span><code>TC_001.json</code> → URL <code>localhost:4173/login.html</code></div>
-      <div class="box out"><span class="lbl">OUTPUT</span>Page snapshot: <code>#username</code> <code>#password</code> <code>#loginBtn</code> “Login”</div>
+    <p class="what">Opens <code>application_url</code> in a headless browser and records every real element: tag, id, role, label, text and the most stable selector. Pages after the first are reached by replaying the earlier steps. This snapshot is the ground truth the AI must stick to.</p>
+    <div class="io stack">
+      <div class="box in"><span class="lbl">INPUT</span><code>TC_001.json</code> → <code>"application_url": "http://localhost:4173/login.html"</code></div>
+      <div class="box out"><span class="lbl">OUTPUT<small>02-inspect/localhost_4173_login_html.json</small></span>
+<pre>{
+  <span class="k">"url"</span>: <span class="s">"http://localhost:4173/login.html"</span>,
+  <span class="k">"title"</span>: <span class="s">"DemoShop – Login"</span>,
+  <span class="k">"headings"</span>: [ { <span class="k">"level"</span>: <span class="n">1</span>, <span class="k">"text"</span>: <span class="s">"Login"</span> } ],
+  <span class="k">"elements"</span>: [
+    { <span class="k">"tag"</span>: <span class="s">"a"</span>, <span class="k">"role"</span>: <span class="s">"link"</span>, <span class="k">"text"</span>: <span class="s">"Products"</span>, <span class="k">"selector"</span>: <span class="s">"a[href=\"products.html\"]"</span> },
+    { <span class="k">"tag"</span>: <span class="s">"input"</span>, <span class="k">"role"</span>: <span class="s">"textbox"</span>, <span class="k">"label"</span>: <span class="s">"Username"</span>, <span class="k">"type"</span>: <span class="s">"text"</span>, <span class="k">"selector"</span>: <span class="s">"#username"</span> },
+    { <span class="k">"tag"</span>: <span class="s">"input"</span>, <span class="k">"role"</span>: <span class="s">"textbox"</span>, <span class="k">"label"</span>: <span class="s">"Password"</span>, <span class="k">"type"</span>: <span class="s">"password"</span>, <span class="k">"selector"</span>: <span class="s">"#password"</span> },
+    { <span class="k">"tag"</span>: <span class="s">"button"</span>, <span class="k">"role"</span>: <span class="s">"button"</span>, <span class="k">"text"</span>: <span class="s">"Login"</span>, <span class="k">"type"</span>: <span class="s">"submit"</span>, <span class="k">"selector"</span>: <span class="s hl">"#loginBtn"</span> },
+    { <span class="k">"tag"</span>: <span class="s">"div"</span>, <span class="k">"role"</span>: <span class="s">"alert"</span>, <span class="k">"selector"</span>: <span class="s">"#loginError"</span> }
+  ]
+}</pre></div>
     </div>
   </div></div>
 
   <div class="row"><div class="card ai" id="s4">
     <div class="head"><div class="num">4</div><div class="title">Plan</div><div class="tag">AI + CODE CHECK</div></div>
-    <p class="what">The AI maps each step to an action on a real element and each expected result to a check. Code then verifies the plan: elements exist on the page, nothing invented, every expected result covered.</p>
-    <div class="io">
-      <div class="box in"><span class="lbl">INPUT</span><code>TC_001.json</code> + page snapshot</div>
-      <div class="box out"><span class="lbl">OUTPUT</span><code>TC_001.plan.json</code>: fill <code>#username</code>, fill <code>#password</code>, click <code>#loginBtn</code>, expect “Dashboard” heading</div>
+    <p class="what">The AI turns each step into an action on a real element from the snapshot, and each expected result into a check. Code then verifies the plan: every selector exists in the snapshot (<code>"observed": true</code>), values are only secret names from the test case, and every expected result is covered. Any problem is listed in <code>verification_problems</code>.</p>
+    <div class="io stack">
+      <div class="box in"><span class="lbl">INPUT</span><code>TC_001.json</code> (steps, expected results, test data) + the page snapshot from step 3</div>
+      <div class="box out"><span class="lbl">OUTPUT<small>03-plan/TC_001.plan.json</small></span>
+<pre>{
+  <span class="k">"test_case_id"</span>: <span class="s">"TC_001"</span>, <span class="k">"requirement_id"</span>: <span class="s">"REQ_001"</span>,
+  <span class="k">"base_url"</span>: <span class="s">"http://localhost:4173/login.html"</span>,
+  <span class="k">"actions"</span>: [
+    { <span class="k">"step_ref"</span>: <span class="n">1</span>, <span class="k">"type"</span>: <span class="s">"navigate"</span>, <span class="k">"url"</span>: <span class="s">"http://localhost:4173/login.html"</span>,
+      <span class="k">"observed"</span>: <span class="b">true</span>, <span class="k">"description"</span>: <span class="s">"Open the login page"</span> },
+    { <span class="k">"step_ref"</span>: <span class="n">2</span>, <span class="k">"type"</span>: <span class="s">"fill"</span>, <span class="k">"selector"</span>: <span class="s">"#username"</span>, <span class="k">"value"</span>: { <span class="k">"ref"</span>: <span class="s">"DEMO_USERNAME"</span> },
+      <span class="k">"observed"</span>: <span class="b">true</span>, <span class="k">"description"</span>: <span class="s">"Enter username"</span> },
+    { <span class="k">"step_ref"</span>: <span class="n">3</span>, <span class="k">"type"</span>: <span class="s">"fill"</span>, <span class="k">"selector"</span>: <span class="s">"#password"</span>, <span class="k">"value"</span>: { <span class="k">"ref"</span>: <span class="s">"DEMO_PASSWORD"</span> },
+      <span class="k">"observed"</span>: <span class="b">true</span>, <span class="k">"description"</span>: <span class="s">"Enter password"</span> },
+    { <span class="k">"step_ref"</span>: <span class="n">4</span>, <span class="k">"type"</span>: <span class="s">"click"</span>, <span class="k">"selector"</span>: <span class="s hl">"#loginBtn"</span>,
+      <span class="k">"observed"</span>: <span class="b">true</span>, <span class="k">"description"</span>: <span class="s">"Click Login"</span> }
+  ],
+  <span class="k">"assertions"</span>: [
+    { <span class="k">"expected_result_ref"</span>: <span class="n">0</span>, <span class="k">"type"</span>: <span class="s">"heading_visible"</span>, <span class="k">"expected"</span>: <span class="s">"Dashboard"</span>,
+      <span class="k">"description"</span>: <span class="s">"Dashboard heading is visible"</span> }
+  ],
+  <span class="k">"uncertainties"</span>: [],
+  <span class="k">"pages_inspected"</span>: [<span class="s">"http://localhost:4173/login.html"</span>],
+  <span class="k">"verification_problems"</span>: []
+}</pre></div>
     </div>
   </div></div>
 
   <div class="row"><div class="card ai" id="s5">
     <div class="head"><div class="num">5</div><div class="title">Generate the test scripts</div><div class="tag">AI</div></div>
-    <p class="what">The AI writes runnable test code from the verified plan, one file per framework. Without an AI model, fixed templates write it instead.</p>
-    <div class="io">
+    <p class="what">The AI writes runnable code from the verified plan: one Playwright file and one Cypress file per test case. Each step and expected result becomes a commented line, and secrets are read from <code>.env</code> at run time through <code>env()</code>. Without an AI model, fixed templates write the same code.</p>
+    <div class="io stack">
       <div class="box in"><span class="lbl">INPUT</span><code>TC_001.plan.json</code> (or the fixed plan from step 8)</div>
-      <div class="box out"><span class="lbl">OUTPUT</span><code>TC_001.spec.ts</code> (Playwright) and <code>TC_001.cy.ts</code> (Cypress)</div>
+      <div class="box out"><span class="lbl">OUTPUT<small>04-scripts/playwright/TC_001.spec.ts</small><small>(and cypress/TC_001.cy.ts)</small></span>
+<pre><span class="kw">import</span> { test, expect } <span class="kw">from</span> <span class="s">'@playwright/test'</span>;
+
+<span class="c">/** Test data comes from environment variables (.env); values are never stored in the script. */</span>
+<span class="kw">function</span> env(name: string): string { … }
+
+test(<span class="s">'TC_001: Valid user can log in'</span>, { tag: [<span class="s">'@REQ_001'</span>] }, <span class="kw">async</span> ({ page }) => {
+  <span class="c">// Step 1: Open the login page</span>
+  <span class="kw">await</span> page.goto(<span class="s">'http://localhost:4173/login.html'</span>);
+  <span class="c">// Step 2: Enter username</span>
+  <span class="kw">await</span> page.locator(<span class="s">'#username'</span>).fill(env(<span class="s">'DEMO_USERNAME'</span>));
+  <span class="c">// Step 3: Enter password</span>
+  <span class="kw">await</span> page.locator(<span class="s">'#password'</span>).fill(env(<span class="s">'DEMO_PASSWORD'</span>));
+  <span class="c">// Step 4: Click Login</span>
+  <span class="kw">await</span> page.locator(<span class="s hl">'#loginBtn'</span>).click();
+
+  <span class="c">// Expected 1: Dashboard heading is visible</span>
+  <span class="kw">await</span> expect(page.getByRole(<span class="s">'heading'</span>, { name: <span class="s">'Dashboard'</span>, exact: <span class="b">true</span> })).toBeVisible();
+});</pre></div>
     </div>
   </div></div>
 
   <div class="row"><div class="card" id="s6">
     <div class="head"><div class="num">6</div><div class="title">Check the scripts</div><div class="tag">CODE + AI REVIEW</div></div>
-    <p class="what">Before anything runs: valid syntax, allowed APIs only, no shell, file or network calls, no secret values, every expected result asserted, title starts with TC_001. An AI reviewer reads it too.</p>
+    <p class="what">Nothing runs until it passes these checks: valid TypeScript, only allowed framework calls, no shell, file or network access, no other hosts, no secret values in the code, every expected result asserted, and the title starts with the test case ID. An AI reviewer also reads the script against the test case. A rejected script goes back to the AI with the reasons, once.</p>
     <div class="io">
-      <div class="box in"><span class="lbl">INPUT</span>Script + plan + <code>TC_001.json</code></div>
-      <div class="box out"><span class="lbl">OUTPUT</span>✓ Approved, or ✗ rejected with reasons, e.g. “expected result is not asserted”</div>
+      <div class="box in"><span class="lbl">INPUT</span>The script + <code>TC_001.plan.json</code> + <code>TC_001.json</code></div>
+      <div class="box out"><span class="lbl">OUTPUT<small>04-scripts/check-results.json</small></span>
+<pre><span class="c">// approved (this run)</span>
+{
+  <span class="k">"playwright:TC_001"</span>: {
+    <span class="k">"approved"</span>: <span class="b">true</span>,
+    <span class="k">"findings"</span>: []
+  }
+}</pre>
+<pre><span class="c">// what a rejection looks like</span>
+{
+  <span class="k">"approved"</span>: <span class="b">false</span>,
+  <span class="k">"findings"</span>: [ {
+    <span class="k">"severity"</span>: <span class="s">"error"</span>,
+    <span class="k">"check"</span>: <span class="s">"intent"</span>,
+    <span class="k">"message"</span>: <span class="s">"Expected result 1 \"Dashboard heading is visible\" is not checked"</span>
+  } ]
+}</pre></div>
     </div>
   </div></div>
 
   <div class="row"><div class="card" id="s7">
     <div class="head"><div class="num">7</div><div class="title">Run the tests</div><div class="tag">CODE</div></div>
-    <p class="what">Runs approved scripts with the real Playwright and Cypress runners. The real login values from <code>.env</code> are injected only now, at run time.</p>
+    <p class="what">Runs the approved scripts with the real Playwright and Cypress runners. Only now are the real values from <code>.env</code> handed to the browser. Each result keeps its evidence: screenshot, trace and error context.</p>
     <div class="io">
-      <div class="box in"><span class="lbl">INPUT</span>Approved scripts + values from <code>.env</code></div>
-      <div class="box out"><span class="lbl">OUTPUT</span>Per test: passed or failed, time, error message, screenshot, trace</div>
+      <div class="box in"><span class="lbl">INPUT</span>Approved <code>TC_001.spec.ts</code> + <code>.env</code> (<code>DEMO_USERNAME</code>, <code>DEMO_PASSWORD</code>)<div class="note">The site now shows a <b>Sign In</b> button (<code>#signInBtn</code>) instead of <b>Login</b>.</div></div>
+      <div class="box out"><span class="lbl">OUTPUT<small>run result for TC_001</small></span>
+<pre>{
+  <span class="k">"framework"</span>: <span class="s">"playwright"</span>,
+  <span class="k">"test_case_id"</span>: <span class="s">"TC_001"</span>,
+  <span class="k">"status"</span>: <span class="s hl">"failed"</span>,
+  <span class="k">"duration_ms"</span>: <span class="n">4289</span>,
+  <span class="k">"error"</span>: <span class="s">"TimeoutError: locator.click: Timeout 4000ms exceeded. waiting for locator('#loginBtn')"</span>,
+  <span class="k">"evidence"</span>: [
+    <span class="s">"test-failed-1.png"</span>,
+    <span class="s">"trace.zip"</span>,
+    <span class="s">"error-context.md"</span>
+  ]
+}</pre></div>
     </div>
   </div></div>
 
   <div class="row two">
     <div class="card ai" id="s8">
       <div class="head"><div class="num">8</div><div class="title">Repair</div><div class="tag">AI + CODE CHECK</div></div>
-      <p class="what">Only when an element is missing. The page is replayed up to the failed step, the AI proposes a replacement, and code verifies it exists, has the same role, confidence ≥ 0.5 and unchanged expected results. Max 2 tries.</p>
-      <div class="io">
-        <div class="box in"><span class="lbl">INPUT</span>Error “<code>#loginBtn</code> not found” + page at that point</div>
-        <div class="box out"><span class="lbl">OUTPUT</span>Fix <code>#loginBtn</code> → <code>#signInBtn</code> “Sign In”, confidence 0.9</div>
+      <p class="what">Only when an element is missing. The page is replayed up to the failed step, the AI proposes a replacement from what is really there, and code checks it exists, has the same role, confidence ≥ 0.5 and unchanged expected results. The fix goes back to step 5. Max 2 tries.</p>
+      <div class="io stack">
+        <div class="box in"><span class="lbl">INPUT</span>The error from step 7 + a new snapshot at step 4:
+<pre>{ <span class="k">"tag"</span>: <span class="s">"button"</span>, <span class="k">"role"</span>: <span class="s">"button"</span>,
+  <span class="k">"text"</span>: <span class="s">"Sign In"</span>, <span class="k">"selector"</span>: <span class="s">"#signInBtn"</span> }</pre></div>
+        <div class="box out"><span class="lbl">OUTPUT<small>repair record</small></span>
+<pre>{
+  <span class="k">"attempt"</span>: <span class="n">1</span>,
+  <span class="k">"category"</span>: <span class="s">"locator_not_found"</span>,
+  <span class="k">"old_selector"</span>: <span class="s">"#loginBtn"</span>,
+  <span class="k">"new_selector"</span>: <span class="s hl">"#signInBtn"</span>,
+  <span class="k">"rationale"</span>: <span class="s">"\"#loginBtn\" is no longer on the page. #signInBtn (Sign In) has the same role and matches the step \"Click Login\"."</span>,
+  <span class="k">"confidence"</span>: <span class="n">0.95</span>,
+  <span class="k">"result_status"</span>: <span class="s">"passed"</span>
+}</pre>
+          <div class="note">The script line becomes <code>page.locator('#signInBtn').click()</code>, then it is checked (6) and rerun (7).</div></div>
       </div>
     </div>
     <div class="card person" id="hr">
       <div class="head"><div class="num">!</div><div class="title">Human review</div><div class="tag">PERSON</div></div>
-      <p class="what">A failed expected result may be a real defect, so it is never fixed automatically. Repairs that fail twice or have low confidence come here too.</p>
-      <div class="io">
-        <div class="box in"><span class="lbl">INPUT</span>Failure + screenshot: expected “Dashboard”, page showed “Invalid username or password”</div>
-        <div class="box out"><span class="lbl">OUTPUT</span>“Needs review” in the report, with the reason</div>
+      <p class="what">A failed expected result may be a real defect, so it is never fixed automatically. Repairs that fail twice or have low confidence come here too. Example from the same run: <b>TC_003</b> (empty login must show an error) still failed after its button was repaired.</p>
+      <div class="io stack">
+        <div class="box in"><span class="lbl">INPUT</span>TC_003 failure: the expected validation message did not appear, + screenshot and trace</div>
+        <div class="box out"><span class="lbl">OUTPUT<small>TC_003 entry in the report</small></span>
+<pre>{
+  <span class="k">"test_case_id"</span>: <span class="s">"TC_003"</span>,
+  <span class="k">"final_status"</span>: <span class="s">"failed"</span>,
+  <span class="k">"needs_human_review"</span>: <span class="b">true</span>,
+  <span class="k">"review_reason"</span>: <span class="s">"The expected result was not met – possible application defect (assertion_failed) – not auto-repaired"</span>,
+  <span class="k">"evidence"</span>: [
+    <span class="s">"test-failed-1.png"</span>,
+    <span class="s">"error-context.md"</span>,
+    <span class="s">"trace.zip"</span>
+  ]
+}</pre>
+          <div class="note">A tester decides: report a real bug, or update the expected result in Excel.</div></div>
       </div>
     </div>
   </div>
 
   <div class="row" style="margin-bottom:0"><div class="card done" id="s9">
     <div class="head"><div class="num">9</div><div class="title">Report</div><div class="tag">FINAL OUTPUT</div></div>
-    <p class="what">Collects every result into a requirements traceability matrix (RTM), so each requirement shows which test covers it and what happened.</p>
+    <p class="what">Everything is collected into a requirements traceability matrix (RTM): for each requirement, which test covers it, what happened, what was repaired and why. <code>report.html</code> shows it with screenshots; <code>rtm.json</code>, <code>rtm.csv</code> and <code>summary.json</code> hold the data.</p>
     <div class="io">
-      <div class="box in"><span class="lbl">INPUT</span>All results, repairs and review items</div>
-      <div class="box out"><span class="lbl">OUTPUT</span><code>report.html</code> + <code>report.json</code>: REQ_001 → TC_001 → passed after repair; pass rate, repairs, time</div>
+      <div class="box in"><span class="lbl">INPUT</span>All run results, repair records and review items from steps 7 and 8 and human review</div>
+      <div class="box out"><span class="lbl">OUTPUT<small>summary.json (excerpt)</small></span>
+<pre>{
+  <span class="k">"framework"</span>: <span class="s">"playwright"</span>,
+  <span class="k">"total"</span>: <span class="n">6</span>,
+  <span class="k">"pass_rate_initial"</span>: <span class="n">33.3</span>,
+  <span class="k">"pass_rate_final"</span>: <span class="n">83.3</span>,
+  <span class="k">"eligible_for_repair"</span>: <span class="n">4</span>,
+  <span class="k">"repaired"</span>: <span class="n">3</span>,
+  <span class="k">"needs_review"</span>: <span class="n">1</span>,
+  <span class="k">"run_time_ms"</span>: <span class="n">20038</span>
+}</pre></div>
+      <div class="box out wide"><span class="lbl">OUTPUT<small>report/rtm.json, entry for TC_001</small></span>
+<pre>{
+  <span class="k">"requirement_id"</span>: <span class="s">"REQ_001"</span>, <span class="k">"test_case_id"</span>: <span class="s">"TC_001"</span>, <span class="k">"title"</span>: <span class="s">"Valid user can log in"</span>,
+  <span class="k">"framework"</span>: <span class="s">"playwright"</span>, <span class="k">"script"</span>: <span class="s">"04-scripts/playwright/TC_001.spec.ts"</span>, <span class="k">"checks_approved"</span>: <span class="b">true</span>,
+  <span class="k">"initial_status"</span>: <span class="s">"failed"</span>, <span class="k">"repair_attempts"</span>: <span class="n">1</span>,
+  <span class="k">"repairs"</span>: [
+    { <span class="k">"old_selector"</span>: <span class="s">"#loginBtn"</span>, <span class="k">"new_selector"</span>: <span class="s">"#signInBtn"</span>, <span class="k">"confidence"</span>: <span class="n">0.95</span>, <span class="k">"result_status"</span>: <span class="s">"passed"</span> }
+  ],
+  <span class="k">"final_status"</span>: <span class="s hl">"passed"</span>, <span class="k">"duration_ms"</span>: <span class="n">375</span>,
+  <span class="k">"needs_human_review"</span>: <span class="b">false</span>, <span class="k">"review_reason"</span>: <span class="s">""</span>
+}</pre></div>
     </div>
   </div></div>
 
@@ -159,30 +348,23 @@
 const page=document.getElementById('page'), svg=document.getElementById('arrows');
 const P=page.getBoundingClientRect(); svg.setAttribute('width',P.width); svg.setAttribute('height',P.height);
 const r=id=>{const b=document.getElementById(id).getBoundingClientRect();return{l:b.left-P.left,r:b.right-P.left,t:b.top-P.top,b:b.bottom-P.top,cx:(b.left+b.right)/2-P.left,cy:(b.top+b.bottom)/2-P.top}};
-function path(d,label,lx,ly,anchor){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke','#52606d');p.setAttribute('stroke-width','2');p.setAttribute('marker-end','url(#ah)');svg.appendChild(p);
- if(label){const lines=label.split('\n');lines.forEach((t,i)=>{const tx=document.createElementNS('http://www.w3.org/2000/svg','text');tx.setAttribute('x',lx);tx.setAttribute('y',ly+i*15);tx.setAttribute('class','elabel');tx.setAttribute('text-anchor',anchor||'start');tx.setAttribute('paint-order','stroke');tx.setAttribute('stroke','#fff');tx.setAttribute('stroke-width','5');tx.textContent=t;svg.appendChild(tx);});}}
-const down=(a,b,label)=>{const A=r(a),B=r(b);path(`M${A.cx},${A.b} L${A.cx},${B.t-2}`,label,A.cx+8,(A.b+B.t)/2+4);};
-// sources -> 1
-const A=r('srcA'),B=r('srcB'),S1=r('s1');
-path(`M${A.cx},${A.b} C${A.cx},${A.b+22} ${S1.cx-60},${S1.t-22} ${S1.cx-60},${S1.t-2}`);
-path(`M${B.cx},${B.b} C${B.cx},${B.b+22} ${S1.cx+60},${S1.t-22} ${S1.cx+60},${S1.t-2}`);
+function label(text,x,y,anchor){text.split('\n').forEach((t,i)=>{const tx=document.createElementNS('http://www.w3.org/2000/svg','text');tx.setAttribute('x',x);tx.setAttribute('y',y+i*15);tx.setAttribute('class','elabel');tx.setAttribute('text-anchor',anchor||'start');tx.setAttribute('paint-order','stroke');tx.setAttribute('stroke','#fff');tx.setAttribute('stroke-width','5');tx.textContent=t;svg.appendChild(tx);});}
+function path(d,txt,lx,ly,anchor){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke','#52606d');p.setAttribute('stroke-width','2');p.setAttribute('marker-end','url(#ah)');svg.appendChild(p);if(txt)label(txt,lx,ly,anchor);}
+const down=(a,b,txt)=>{const A=r(a),B=r(b);path(`M${A.cx},${A.b} L${A.cx},${B.t-2}`,txt,A.cx+8,(A.b+B.t)/2+4);};
+const A=r('srcA'),B=r('srcB'),S1=r('s1'),S5=r('s5'),S6=r('s6'),S7=r('s7'),S8=r('s8'),HR=r('hr'),S9=r('s9');
+const xl=A.l-24, xr=A.r+24;
+path(`M${A.l},${A.t+40} L${xl},${A.t+40} L${xl},${S1.t+30} L${S1.l-2},${S1.t+30}`);
+label('or',A.cx,(A.b+B.t)/2+5,'middle');
+down('srcB','s1');
 down('s1','s2');down('s2','s3');down('s3','s4');down('s4','s5');down('s5','s6');
 down('s6','s7','✓ approved');
-// 6 rejected -> 5 (right side)
-const S5=r('s5'),S6=r('s6'),S7=r('s7'),S8=r('s8'),HR=r('hr'),S9=r('s9');
-const xr=Math.max(S6.r,HR.r)+22; path(`M${S6.r},${S6.cy} L${xr},${S6.cy} L${xr},${S5.cy} L${S5.r+2},${S5.cy}`,'✗ rejected:\nAI rewrites\nonce',xr-8,(S5.cy+S6.cy)/2-12,'end');
-// 7 -> 8, 7 -> HR
-path(`M${S7.cx-90},${S7.b} L${S8.cx},${S8.t-2}`,'✗ element missing',S8.cx-8,S7.b+24,'end');
-path(`M${S7.cx+90},${S7.b} L${HR.cx},${HR.t-2}`,'✗ expected result failed',HR.cx+8,S7.b+24);
-// 7 passed -> 9 (right lane, below the rejected loop)
-path(`M${S7.r},${S7.cy} L${xr},${S7.cy} L${xr},${S9.cy} L${S9.r+2},${S9.cy}`,'✓ passed',xr-8,(HR.b+S9.cy)/2+4,'end');
-// 8 -> 5 (left lane)
-const xl=S8.l-22;
-path(`M${S8.l},${S8.cy} L${xl},${S8.cy} L${xl},${S5.cy} L${S5.l-2},${S5.cy}`,'fixed selector →\nupdate script\n(then 6, 7 again)',xl+8,(S5.cy+S7.t)/2+40);
-// 8 -> HR
-path(`M${S8.r},${S8.b-34} L${HR.l-2},${S8.b-34}`);
-// HR -> 9
+path(`M${S6.r},${S6.t+40} L${xr},${S6.t+40} L${xr},${S5.b-40} L${S5.r+2},${S5.b-40}`,'✗ rejected → AI rewrites once',xr-8,(S6.t+S5.b)/2+4,'end');
+path(`M${S7.cx-110},${S7.b} L${S8.cx},${S8.t-2}`,'✗ element missing',S8.cx-8,S7.b+24,'end');
+path(`M${S7.cx+110},${S7.b} L${HR.cx},${HR.t-2}`,'✗ expected result failed',HR.cx+8,S7.b+24);
+path(`M${S7.r},${S7.cy} L${xr},${S7.cy} L${xr},${S9.t+30} L${S9.r+2},${S9.t+30}`,'✓ passed',xr-8,(HR.b+S9.t)/2+4,'end');
+path(`M${S8.l},${S8.t+60} L${xl},${S8.t+60} L${xl},${S5.t+30} L${S5.l-2},${S5.t+30}`);
+label('↑ repair: fixed selector goes back to step 5',xl+8,(S6.b+S7.t)/2+4);
+path(`M${S8.r},${S8.b-60} L${HR.l-2},${S8.b-60}`);
 path(`M${HR.cx},${HR.b} L${HR.cx},${S9.t-2}`);
-// 8 label for failing-after-2 shown in HR text; small marker label
 </script>
 </body></html>
